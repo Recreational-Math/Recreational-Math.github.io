@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Any Two — the 12.4%</title>
+<meta name="description" content="Seven-deuce beats aces one time in eight. Any Two deals a hand, over and over, until the maths stops being abstract.">
+<link rel="icon" type="image/png" href="/assets/rm-logo.png">
+<style>
+  :root {
+    --bg:#07070a; --tile:#101018; --text:#f4f4f6; --muted:#8b8b96;
+    --felt:#1c6b4a; --chip:#e0b341; --red:#e2483d; --line:#22222c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);
+    font-family:-apple-system,"SF Pro","Helvetica Neue",Arial,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.045;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);font-size:.72rem}
+  header{padding:48px 0 0}
+
+  .hero{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+  .stat{font-size:clamp(5rem,20vw,11rem);line-height:.82;font-weight:800;letter-spacing:-.045em;
+    background:linear-gradient(180deg,#fff,#8d8d99);-webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;background-clip:text}
+  .stat-sub{font-size:clamp(1.15rem,3.2vw,1.6rem);margin-top:18px;max-width:30ch;letter-spacing:-.01em}
+  .stat-sub b{color:var(--chip)}
+
+  section{padding:48px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    font-family:ui-monospace,"SF Mono",Menlo,monospace;margin-bottom:22px;font-weight:400}
+  p{color:#c6c6d0;margin-bottom:16px;max-width:62ch}
+  p b{color:var(--text);font-weight:600}
+
+  table{width:100%;border-collapse:collapse;font-size:.95rem}
+  th{text-align:left;font-weight:400;color:var(--muted);font-size:.72rem;letter-spacing:.1em;
+    text-transform:uppercase;padding:0 0 10px;font-family:ui-monospace,Menlo,monospace}
+  td{padding:13px 0;border-top:1px solid var(--line);vertical-align:middle}
+  td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .hand{font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em}
+  .barcell{width:42%}
+  .bar{height:7px;background:var(--tile);border-radius:4px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--felt),var(--chip))}
+
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+  .card-stat{background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card-stat .n{font-size:2.4rem;font-weight:700;letter-spacing:-.03em;line-height:1}
+  .card-stat .l{color:var(--muted);font-size:.86rem;margin-top:8px}
+
+  .pull{font-size:clamp(1.4rem,4vw,2rem);letter-spacing:-.02em;max-width:24ch;
+    border-left:3px solid var(--chip);padding-left:22px;color:var(--text)}
+
+  .cta{display:inline-block;margin-top:8px;background:var(--chip);color:#191400;
+    font-weight:700;padding:15px 30px;border-radius:100px;text-decoration:none;font-size:1rem}
+  .note{color:var(--muted);font-size:.84rem;margin-top:20px;max-width:60ch}
+  footer{padding:56px 0 64px}
+  footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  footer a:hover{color:var(--text)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span class="mono">Recreational Math — Any Two</span></header>
+
+  <div class="hero">
+    <div class="stat">12.4%</div>
+    <p class="stat-sub">How often <b>seven-deuce</b> — the worst hand in hold'em — beats <b>a pair of aces</b>.</p>
+  </div>
+
+  <section>
+    <h2>The premise</h2>
+    <p>"Any two cards can win" is the thing people say at the table when they've just done something indefensible and it worked. It's usually said as a joke.</p>
+    <p>It isn't one. Run every possible board — all <b>1,712,304</b> of them — and the worst starting hand in the game still takes it off the best starting hand better than one time in eight. Not once in a blue moon. Once in eight.</p>
+    <p>Any Two deals you a hand. Then another. It doesn't score them, doesn't rank them, doesn't tell you what to do. It just keeps dealing, until the distribution stops being a number you've read and starts being a thing you've watched happen.</p>
+  </section>
+
+  <section>
+    <h2>Exhaustively computed, not estimated</h2>
+    <table>
+      <thead><tr><th>Matchup</th><th class="barcell"></th><th>Favourite</th></tr></thead>
+      <tbody>
+        <tr><td class="hand">A♠A♥ vs 7♣2♦</td><td class="barcell"><div class="bar"><i style="width:87.42%"></i></div></td><td>87.42%</td></tr>
+        <tr><td class="hand">A♠A♥ vs K♣K♦</td><td class="barcell"><div class="bar"><i style="width:81.26%"></i></div></td><td>81.26%</td></tr>
+        <tr><td class="hand">Q♣Q♦ vs A♠K♠</td><td class="barcell"><div class="bar"><i style="width:53.79%"></i></div></td><td>53.79%</td></tr>
+        <tr><td class="hand">8♥3♠ vs 7♣2♦</td><td class="barcell"><div class="bar"><i style="width:62.22%"></i></div></td><td>62.22%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Every figure here comes from enumerating all 1,712,304 five-card boards for that matchup and evaluating both seven-card hands exactly. No simulation, no sampling, no margin of error. Split pots count as half.</p>
+  </section>
+
+  <section>
+    <h2>The shape of the deck</h2>
+    <div class="grid3">
+      <div class="card-stat"><div class="n">1,326</div><div class="l">distinct two-card hands you can be dealt</div></div>
+      <div class="card-stat"><div class="n">169</div><div class="l">that actually differ strategically</div></div>
+      <div class="card-stat"><div class="n">1 in 221</div><div class="l">chance of any specific pair</div></div>
+    </div>
+    <p style="margin-top:26px">Thirteen pairs, seventy-eight suited, seventy-eight offsuit. That's the whole universe of things that can happen before a single card hits the table — small enough to hold in your head, large enough that you'll wait a long time for the one you want.</p>
+  </section>
+
+  <section>
+    <h2></h2>
+    <p class="pull">Variance isn't the thing that happens to your plan. Variance is the plan.</p>
+  </section>
+
+  <section>
+    <h2>Get it</h2>
+    <p>A widget on your home screen. Tap, and it deals. That's the entire feature list, and it's deliberate.</p>
+    <a class="cta" href="#">Download on the App&nbsp;Store</a>
+    <p class="note">Free. No account, no ads, nothing to buy.</p>
+  </section>
+
+  <footer><a href="/">a Recreational Math joint</a></footer>
+</div>
+</body>
+</html>
