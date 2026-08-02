@@ -3,65 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Any Two — 1,326 hands, one at a time</title>
-<meta name="description" content="A widget that deals you two cards. Tap it and it deals two more. Every hand in the deck, in no particular order, forever.">
+<title>Any Two — 169 hands. It remembers every one.</title>
+<meta name="description" content="A widget that deals you two cards from your home screen and keeps count. Watch the 13×13 matrix fill in, and watch your own luck drift off expected.">
 <meta property="og:title" content="Any Two">
-<meta property="og:description" content="A widget that deals you two cards. That's the whole thing.">
+<meta property="og:description" content="A widget that deals you two cards — and remembers every one of the 169.">
 <meta property="og:url" content="https://recreationalmath.com.au/anytwo/">
 <link rel="icon" type="image/png" href="/assets/rm-logo.png">
+<link rel="stylesheet" href="anytwo.css">
 <style>
-  :root {
-    --bg:#07070a; --tile:#101018; --text:#f4f4f6; --muted:#8b8b96;
-    --felt:#1c6b4a; --chip:#e0b341; --red:#e2483d; --line:#22222c;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{background:var(--bg);color:var(--text);
-    font-family:-apple-system,"SF Pro","Helvetica Neue",Arial,sans-serif;
-    line-height:1.55;-webkit-font-smoothing:antialiased}
-  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.045;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
-  .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--muted);font-size:.72rem}
-  header{padding:48px 0 0}
-
-  .hero{padding:56px 0 40px;border-bottom:1px solid var(--line)}
-  .stat{font-size:clamp(4.4rem,17vw,10rem);line-height:.82;font-weight:800;letter-spacing:-.045em;
-    background:linear-gradient(180deg,#fff,#8d8d99);-webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;background-clip:text}
-  .stat-sub{font-size:clamp(1.15rem,3.2vw,1.6rem);margin-top:18px;max-width:32ch;letter-spacing:-.01em}
-  .stat-sub b{color:var(--chip)}
-
-  section{padding:48px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
-    font-family:ui-monospace,"SF Mono",Menlo,monospace;margin-bottom:22px;font-weight:400}
-  p{color:#c6c6d0;margin-bottom:16px;max-width:62ch}
-  p b{color:var(--text);font-weight:600}
-
-  table{width:100%;border-collapse:collapse;font-size:.95rem}
-  th{text-align:left;font-weight:400;color:var(--muted);font-size:.72rem;letter-spacing:.1em;
-    text-transform:uppercase;padding:0 0 10px;font-family:ui-monospace,Menlo,monospace}
-  td{padding:13px 0;border-top:1px solid var(--line);vertical-align:middle}
-  td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-  .hand{font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em}
-  .barcell{width:40%}
-  .bar{height:7px;background:var(--tile);border-radius:4px;overflow:hidden}
-  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--felt),var(--chip))}
-
-  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
-  .card-stat{background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:22px}
-  .card-stat .n{font-size:2.4rem;font-weight:700;letter-spacing:-.03em;line-height:1}
-  .card-stat .l{color:var(--muted);font-size:.86rem;margin-top:8px}
-
-  .pull{font-size:clamp(1.4rem,4vw,2rem);letter-spacing:-.02em;max-width:26ch;
-    border-left:3px solid var(--chip);padding-left:22px;color:var(--text)}
-
-  .cta{display:inline-block;margin-top:8px;background:var(--chip);color:#191400;
-    font-weight:700;padding:15px 30px;border-radius:100px;text-decoration:none;font-size:1rem}
-  .note{color:var(--muted);font-size:.84rem;margin-top:20px;max-width:60ch}
-  footer{padding:56px 0 64px}
-  footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
-  footer a:hover{color:var(--text)}
+  header { padding: 46px 0 0; }
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; padding: 44px 0 52px; }
+  .stat { font-size: clamp(4.4rem, 15vw, 9rem); line-height: .82; font-weight: 800; letter-spacing: -.045em;
+    background: linear-gradient(180deg, #fff, var(--clubs)); -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; background-clip: text; }
+  .stat-sub { font-size: clamp(1.1rem, 2.6vw, 1.45rem); margin-top: 16px; max-width: 26ch; letter-spacing: -.01em; }
+  .stat-sub b { color: var(--chip); }
+  .matrix { display: grid; grid-template-columns: repeat(13, 1fr); gap: 3px; max-width: 460px; margin: 4px 0 18px; }
+  .matrix i { aspect-ratio: 1; border-radius: 2px; display: block; }
+  .legend { display: flex; align-items: center; gap: 10px; font-size: .78rem; color: var(--muted); }
+  .legend .sw { display: flex; gap: 3px; }
+  .legend .sw i { width: 15px; height: 15px; border-radius: 2px; display: block; }
+  .pull { font-size: clamp(1.35rem, 3.8vw, 1.95rem); letter-spacing: -.02em; max-width: 26ch;
+    border-left: 3px solid var(--chip); padding-left: 22px; color: var(--text); }
+  @media (max-width: 720px) { .hero { grid-template-columns: 1fr; } .anytwo-widget { width: 240px; height: 240px; border-radius: 48px; } }
 </style>
 </head>
 <body>
@@ -69,21 +33,36 @@
   <header><span class="mono">Recreational Math — Any Two</span></header>
 
   <div class="hero">
-    <div class="stat">1,326</div>
-    <p class="stat-sub">Every hand you can be dealt. Any Two gives you <b>one of them</b>, then another, then another.</p>
+    <div>
+      <div class="stat">169</div>
+      <p class="stat-sub">Every starting hand in hold'em. Any Two deals them one at a time — and <b>remembers every one</b>.</p>
+    </div>
+    <div class="anytwo-mount" id="deal-hero"></div>
   </div>
 
   <section>
     <h2>What it is</h2>
-    <p>A widget on your home screen that deals you two cards.</p>
-    <p>Tap it and it deals two more. There's no game attached, nothing to win, nobody to play against. It doesn't grade your hand or tell you whether to fold. It hands you a hand, the way the dealer does, and then it does it again.</p>
-    <p>That turns out to be enough. The moment worth keeping from poker was never the winning — it was the half-second where two cards arrive and you don't yet know what they are.</p>
+    <p>A widget on your home screen that deals you two cards. Tap it and it deals two more, without opening anything.</p>
+    <p>There's no game attached — nothing to win, nobody to play against, no chips. It hands you a hand, with a small haptic tap, and then it does it again.</p>
+    <p>The difference is that it's <b>keeping count</b>. Every hand it has dealt you, filed against the 169 that exist.</p>
   </section>
 
   <section>
-    <h2>What you'll be served</h2>
+    <h2>The matrix fills in</h2>
+    <div class="matrix" id="matrix" aria-hidden="true"></div>
+    <div class="legend"><span>cold</span><span class="sw">
+      <i style="background:#0a2418"></i><i style="background:#124a2c"></i><i style="background:#1d7d45"></i><i style="background:#4dff80"></i><i style="background:#e0b341"></i>
+    </span><span>hot</span></div>
+    <p style="margin-top:22px">The classic 13×13 grid — pairs down the diagonal, suited above, offsuit below. Cells warm as hands turn up, so the shape of your own luck builds in front of you.</p>
+    <p>Most people never finish it. Collecting all 169 takes upwards of a thousand deals, and the last few hold out a long time.</p>
+  </section>
+
+  <section>
+    <h2>And it shows you the drift</h2>
+    <p>A Variance tab compares what you've actually been dealt against what you should have been — which hands are <b>running hot</b>, which are <b>running cold</b>, and how far the whole distribution sits from expected.</p>
+    <p>Over a hundred deals it's chaos. Over a thousand it flattens out. Watching that happen to your own numbers is a better argument for variance than being told about it.</p>
     <table>
-      <thead><tr><th>Hand</th><th class="barcell"></th><th>How often</th></tr></thead>
+      <thead><tr><th>What you'll be dealt</th><th class="barcell"></th><th>How often</th></tr></thead>
       <tbody>
         <tr><td>Two unsuited cards</td><td class="barcell"><div class="bar"><i style="width:70.59%"></i></div></td><td>70.59%</td></tr>
         <tr><td>Two of a suit</td><td class="barcell"><div class="bar"><i style="width:23.53%"></i></div></td><td>23.53%</td></tr>
@@ -91,7 +70,7 @@
         <tr><td>Pocket aces</td><td class="barcell"><div class="bar"><i style="width:0.45%"></i></div></td><td>0.45%</td></tr>
       </tbody>
     </table>
-    <p class="note">Counted across all 1,326 possible two-card deals. Not sampled — every one of them.</p>
+    <p class="note">Counted across all 1,326 possible two-card deals — every one, not a sample.</p>
   </section>
 
   <section>
@@ -101,22 +80,47 @@
       <div class="card-stat"><div class="n">1 in 221</div><div class="l">taps until pocket aces</div></div>
       <div class="card-stat"><div class="n">1 in 332</div><div class="l">taps until suited ace-king</div></div>
     </div>
-    <p style="margin-top:26px">Thirteen pairs, seventy-eight suited, seventy-eight offsuit — <b>169 hands</b> that meaningfully differ, out of 1,326 ways to be dealt them. Small enough to hold in your head. Large enough that the one you're hoping for takes its time.</p>
+    <p style="margin-top:26px">Deal enough and you earn the rank to go with it.</p>
+    <div class="badges">
+      <span class="badge"><b>Century</b> · 100</span>
+      <span class="badge"><b>Degen</b> · 500</span>
+      <span class="badge"><b>Grinder</b> · 1,000</span>
+      <span class="badge"><b>Ivey League</b> · 10,000</span>
+    </div>
   </section>
 
   <section>
-    <h2></h2>
-    <p class="pull">Not a game. A dealer, in your pocket, with nothing riding on it.</p>
+    <p class="pull">Not a game. A dealer, in your pocket, keeping score of nothing but itself.</p>
   </section>
 
   <section>
     <h2>Get it</h2>
-    <p>It sits on your home screen and deals cards. That's the entire feature list, and it's deliberate.</p>
+    <p>Four deck themes — Classic, Four-Color, Midnight, Felt Green — each with its own app icon, and the widget follows whichever you pick.</p>
     <a class="cta" href="#">Download on the App&nbsp;Store</a>
-    <p class="note">Free. No account, no ads, nothing to buy.</p>
+    <p class="note">Free. No account, no ads, nothing to buy. Your hand history stays on your device.</p>
   </section>
 
   <footer><a href="/">a Recreational Math joint</a></footer>
 </div>
+
+<script src="anytwo-widget.js"></script>
+<script>
+  mountAnyTwo('deal-hero');
+
+  // Decorative tally: pairs run hottest down the diagonal, as they do in a real
+  // one, with everything else scattered.
+  const m = document.getElementById('matrix');
+  const shades = ['#0a2418', '#124a2c', '#1d7d45', '#4dff80', '#e0b341'];
+  for (let r = 0; r < 13; r++) {
+    for (let c = 0; c < 13; c++) {
+      const cell = document.createElement('i');
+      const n = r === c
+        ? 3 + Math.floor(Math.random() * 2)
+        : Math.floor(Math.random() * (Math.random() < 0.28 ? 4 : 3));
+      cell.style.background = shades[n];
+      m.appendChild(cell);
+    }
+  }
+</script>
 </body>
 </html>

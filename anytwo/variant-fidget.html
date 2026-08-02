@@ -4,103 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Any Two — deal me in</title>
-<meta name="description" content="A widget that deals you two cards. Tap it again. That's the whole thing.">
+<meta name="description" content="A widget that deals you two cards. Then you tap it, and it deals you two more. That is the entire product.">
+<meta property="og:title" content="Any Two">
+<meta property="og:description" content="A widget that deals you two cards. That's the whole thing.">
+<meta property="og:url" content="https://recreationalmath.com.au/anytwo/">
 <link rel="icon" type="image/png" href="/assets/rm-logo.png">
+<link rel="stylesheet" href="anytwo.css">
 <style>
-  :root{
-    --bg:#0a1410; --felt:#12291f; --felt-2:#0d1f18; --text:#f2f4f2;
-    --muted:#7e9187; --chip:#e8c65a; --red:#e2483d; --line:#1d3329;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{background:
-      radial-gradient(120% 80% at 50% 0%,#163325 0%,var(--bg) 60%);
-    color:var(--text);font-family:-apple-system,"SF Pro","Helvetica Neue",Arial,sans-serif;
-    line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
-  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.05;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  .wrap{max-width:760px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
-  .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--muted);font-size:.72rem}
-  header{padding:44px 0 0}
-
-  h1{font-size:clamp(2.6rem,9vw,4.8rem);letter-spacing:-.035em;line-height:.95;margin:34px 0 14px;font-weight:800}
-  .lede{font-size:clamp(1.05rem,2.6vw,1.3rem);color:#c3d2c9;max-width:34ch}
-
-  /* the toy */
-  .table{margin:44px 0 10px;display:flex;flex-direction:column;align-items:center;gap:22px}
-  .widget{
-    background:linear-gradient(160deg,var(--felt) 0%,var(--felt-2) 100%);
-    border:1px solid var(--line);border-radius:28px;padding:26px 30px;
-    box-shadow:0 26px 60px -18px #000,inset 0 1px 0 #ffffff10;
-    display:flex;align-items:center;gap:18px}
-  .cards{display:flex;gap:12px;perspective:900px}
-  .card{width:96px;height:132px;border-radius:12px;background:#fbfbf8;color:#111;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:-2px;
-    box-shadow:0 8px 20px -6px #000a;transform-style:preserve-3d;
-    transition:transform .42s cubic-bezier(.2,1.1,.3,1)}
-  .card.flip{transform:rotateY(180deg) scale(.96)}
-  .card .r{font-size:2.9rem;font-weight:800;letter-spacing:-.04em;line-height:1}
-  .card .s{font-size:1.5rem;line-height:1;margin-top:2px}
-  .card.red{color:var(--red)}
-  .deal{appearance:none;border:0;cursor:pointer;background:var(--chip);color:#241d00;
-    width:60px;height:60px;border-radius:50%;font-size:1.5rem;font-weight:700;
-    box-shadow:0 8px 22px -6px #000a;transition:transform .18s}
-  .deal:active{transform:scale(.9)}
-  .counter{font-variant-numeric:tabular-nums}
-  .counter b{color:var(--chip)}
-
-  section{padding:44px 0;border-top:1px solid var(--line)}
-  h2{font-size:1.45rem;letter-spacing:-.02em;margin-bottom:14px}
-  p{color:#bdccc3;margin-bottom:15px;max-width:60ch}
-  p b{color:var(--text)}
-  .rows{display:grid;gap:2px;margin-top:8px}
-  .row{display:flex;justify-content:space-between;align-items:baseline;
-    padding:14px 0;border-bottom:1px solid var(--line)}
-  .row span:first-child{color:#bdccc3}
-  .row span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
-  .cta{display:inline-block;margin-top:10px;background:var(--chip);color:#241d00;
-    font-weight:700;padding:15px 30px;border-radius:100px;text-decoration:none}
-  .fine{color:var(--muted);font-size:.84rem;margin-top:18px}
-  footer{padding:52px 0 64px}
-  footer a{color:var(--muted);text-decoration:none}
-  footer a:hover{color:var(--text)}
-  @media (prefers-reduced-motion:reduce){.card{transition:none}}
+  header { padding: 44px 0 0; }
+  .stage { padding: 34px 0 52px; text-align: center; }
+  h1 { font-size: clamp(2.6rem, 8vw, 4.4rem); letter-spacing: -.035em; line-height: .96;
+       margin: 0 0 14px; font-weight: 800; }
+  .lede { font-size: clamp(1.05rem, 2.5vw, 1.28rem); color: #c2d4c9; max-width: 34ch;
+          margin: 0 auto 34px; }
+  .tally { margin-top: 20px; font-family: var(--mono); font-size: .78rem; letter-spacing: .1em;
+           text-transform: uppercase; color: var(--muted); }
+  .tally b { color: var(--chip); font-variant-numeric: tabular-nums; }
+  .last { margin-top: 6px; font-family: var(--mono); font-size: .78rem; color: var(--muted); min-height: 1.2em; }
+  .rows { display: grid; gap: 0; margin-top: 8px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline;
+         padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .row span:first-child { color: #c2d4c9; }
+  .row span:last-child { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .suits { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 4px; font-family: var(--mono);
+           font-size: 1.5rem; }
+  @media (max-width: 720px) { .anytwo-widget { width: 240px; height: 240px; border-radius: 48px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header><span class="mono">Recreational Math — Any Two</span></header>
 
-  <h1>Deal me in.</h1>
-  <p class="lede">A widget that deals you two cards. Then you tap it, and it deals you two more. That is the entire product.</p>
-
-  <div class="table">
-    <div class="widget">
-      <div class="cards">
-        <div class="card" id="c1"><div class="r">A</div><div class="s">♠</div></div>
-        <div class="card" id="c2"><div class="r">K</div><div class="s">♦</div></div>
-      </div>
-      <button class="deal" id="deal" aria-label="Deal two new cards">⟳</button>
-    </div>
-    <p class="mono counter"><b id="count">0</b> hands dealt on this page</p>
+  <div class="stage">
+    <h1>Deal me in.</h1>
+    <p class="lede">A widget that deals you two cards. Then you tap it, and it deals two more. That's the entire product.</p>
+    <div class="anytwo-mount" id="deal-hero"></div>
+    <p class="tally"><b id="count">0</b> hands dealt on this page</p>
+    <p class="last" id="last"></p>
   </div>
 
   <section>
     <h2>Why you can't stop tapping it</h2>
-    <p>Because every so often it gives you aces, and that still feels like something even though nothing is at stake. There's no pot, no opponent, no money. The little jolt arrives anyway.</p>
-    <p>That's the whole joke, and the whole point. Any Two is a fidget toy built out of the one mechanic poker actually runs on — the moment before you know anything.</p>
+    <p>Because every so often it gives you aces, and that still lands even though nothing is at stake. No pot, no opponent, no money. The little jolt turns up anyway.</p>
+    <p>That's the joke and the point at once. Any Two is a fidget toy built from the one mechanic poker actually runs on — the half-second before you know anything.</p>
   </section>
 
   <section>
-    <h2>It's also, quietly, a maths lesson</h2>
-    <p>Keep tapping and the shape of the deck turns up on its own. You'll wait about <b>221 hands</b> for a specific pair. You'll get <i>some</i> pair roughly one time in seventeen. And seven-deuce — the worst hand there is — still beats aces <b>12.4%</b> of the time when it gets there.</p>
+    <h2>Four-colour deck</h2>
+    <p>Every suit gets its own colour, so a hand reads instantly instead of making you check whether that's a spade or a club.</p>
+    <div class="suits">
+      <span style="color:var(--hearts)">♥ hearts</span>
+      <span style="color:var(--diamonds)">♦ diamonds</span>
+      <span style="color:var(--clubs)">♣ clubs</span>
+      <span style="color:var(--spades)">♠ spades</span>
+    </div>
+    <p style="margin-top:18px">It's one of four themes — Classic, Four-Color, Midnight and Felt Green — and each has its own app icon. The widget follows whichever you're using.</p>
+  </section>
+
+  <section>
+    <h2>It keeps count</h2>
+    <p>Every hand it deals is filed against the 169 that exist. A 13×13 heatmap fills in as you go, a Variance tab shows which hands are running hot and cold against expected, and you pick up ranks along the way — <b>Century</b> at 100 deals, <b>Ivey League</b> at 10,000.</p>
     <div class="rows">
       <div class="row"><span>Two-card hands you can be dealt</span><span>1,326</span></div>
       <div class="row"><span>That differ strategically</span><span>169</span></div>
-      <div class="row"><span>Chance of being dealt a pair</span><span>5.9%</span></div>
-      <div class="row"><span>Seven-deuce beats aces</span><span>12.4%</span></div>
+      <div class="row"><span>Chance of being dealt a pair</span><span>5.88%</span></div>
+      <div class="row"><span>Chance of pocket aces</span><span>0.45%</span></div>
     </div>
-    <p class="fine">Equities computed by enumerating all 1,712,304 possible boards for each matchup — exact, not simulated.</p>
+    <p class="note">Counted across all 1,326 possible two-card deals — every one, not a sample.</p>
   </section>
 
   <section>
@@ -112,41 +82,23 @@
   <footer><a href="/">a Recreational Math joint</a></footer>
 </div>
 
+<script src="anytwo-widget.js"></script>
 <script>
-  const RANKS = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
-  const SUITS = [['♠',0],['♥',1],['♦',1],['♣',0]]; // 1 = red
-  const c1 = document.getElementById('c1'), c2 = document.getElementById('c2');
-  const btn = document.getElementById('deal'), countEl = document.getElementById('count');
-  let count = 0;
+  const countEl = document.getElementById('count');
+  const lastEl = document.getElementById('last');
+  const GLYPH = { hearts: '♥', diamonds: '♦', clubs: '♣', spades: '♠' };
+  let n = 0;
 
-  function paint(el, rank, suit, red) {
-    el.querySelector('.r').textContent = rank;
-    el.querySelector('.s').textContent = suit;
-    el.classList.toggle('red', !!red);
-  }
-
-  function deal() {
-    // one 52-card deck, two distinct cards — no chance of a duplicate
-    const a = Math.floor(Math.random() * 52);
-    let b = Math.floor(Math.random() * 51);
-    if (b >= a) b++;
-    const cards = [a, b].map(i => {
-      const [suit, red] = SUITS[Math.floor(i / 13)];
-      return { rank: RANKS[i % 13], suit, red };
-    });
-
-    [c1, c2].forEach(el => el.classList.add('flip'));
-    setTimeout(() => {
-      paint(c1, cards[0].rank, cards[0].suit, cards[0].red);
-      paint(c2, cards[1].rank, cards[1].suit, cards[1].red);
-      [c1, c2].forEach(el => el.classList.remove('flip'));
-    }, 190);
-
-    countEl.textContent = ++count;
-  }
-
-  btn.addEventListener('click', deal);
-  deal();
+  mountAnyTwo('deal-hero', {
+    onDeal: function (a, b) {
+      countEl.textContent = ++n;
+      const pair = a.rank === b.rank;
+      const suited = a.suit === b.suit;
+      lastEl.textContent = pair ? 'a pair — 1 in 17'
+        : suited ? 'suited — 1 in 4'
+        : 'offsuit — the usual';
+    }
+  });
 </script>
 </body>
 </html>
