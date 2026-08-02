@@ -82,32 +82,34 @@
 
     <h2>What gets sent, and why</h2>
     <p>
-      BiOS asks a daily question: do you believe any of this? If you answer, that answer is
-      uploaded to a public database we run on Apple's CloudKit, so the app can show what
-      everyone collectively thinks. Each upload contains:
+      BiOS asks a daily question: do you believe any of this? If you answer, that answer joins
+      a public tally we keep on Apple's CloudKit, so the app can show what everyone
+      collectively thinks. Each entry contains exactly three things:
     </p>
     <ul>
-      <li>whether you said you believe it, and the date</li>
-      <li>your three curve values for that day</li>
-      <li>a random identifier generated on first launch</li>
+      <li>whether you said you believe it</li>
+      <li>the date</li>
+      <li>whether each of your three curves was high, neutral or low that day</li>
     </ul>
     <p>
-      That identifier is a random number made up by the app. It isn't your name, your email,
-      your Apple Account or your device's ID, and it lets us group one person's votes over
-      time without knowing who they are.
+      There is <strong>no identifier of any kind</strong> attached — not your name, not your
+      email, not your Apple Account, not your device, and not a random number standing in for
+      you. Entries carry nothing that connects one to another, so there is no way to tell
+      which came from the same phone, or to build a history of anyone.
     </p>
 
     <div class="note">
       <p style="margin:0">
-        Being straight with you about one thing: your three curve values are calculated from
-        your birthdate, so a long enough run of them could in principle be worked backwards
-        to it. Nobody is doing that, and we hold nothing to link such a series to you — but
-        we'd rather say so than describe the upload as anonymous and stop there.
+        Why "high, neutral or low" rather than the exact numbers: the three curves are
+        calculated from your birthdate, and the precise values on a known date can be worked
+        backwards to it. Rounding them to thirds keeps the interesting part — whether people
+        believe it more when they're riding high — and throws away the part that could point
+        back at you.
       </p>
     </div>
 
     <p>
-      Answering is optional. Skip the question and nothing is ever uploaded.
+      Answering is optional. Skip the question and nothing is ever sent.
     </p>
 
     <h2>What we never collect</h2>
@@ -119,9 +121,13 @@
 
     <h2>Deleting your data</h2>
     <p>
-      Delete the app and everything on the device goes with it. To have your uploaded votes
-      removed as well, email us — the app can tell you its random identifier, and that's all
-      we need to find and delete them.
+      Delete the app and everything on the device — your birthdate, your friends' birthdates,
+      your settings, your saved answers — goes with it. Nothing of yours is held anywhere else.
+    </p>
+    <p>
+      The tally entries can't be deleted on request, because there's nothing in them that
+      identifies which are yours. That's the trade for collecting nothing: they stop being
+      about you the moment they're sent.
     </p>
 
     <h2>Children</h2>
