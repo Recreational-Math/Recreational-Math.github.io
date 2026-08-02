@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Any Two — 169 hands. It remembers every one.</title>
+<meta name="description" content="A widget that deals you two cards from your home screen and keeps count. Watch the 13×13 matrix fill in, and watch your own luck drift off expected.">
+<meta property="og:title" content="Any Two">
+<meta property="og:description" content="A widget that deals you two cards — and remembers every one of the 169.">
+<meta property="og:url" content="https://recreationalmath.com.au/anytwo/">
+<link rel="icon" type="image/png" href="/assets/rm-logo.png">
+<link rel="stylesheet" href="anytwo.css">
+<style>
+  header { padding: 46px 0 0; }
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; padding: 44px 0 52px; }
+  .stat { font-size: clamp(4.4rem, 15vw, 9rem); line-height: .82; font-weight: 800; letter-spacing: -.045em;
+    background: linear-gradient(180deg, #fff, var(--clubs)); -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; background-clip: text; }
+  .stat-sub { font-size: clamp(1.1rem, 2.6vw, 1.45rem); margin-top: 16px; max-width: 26ch; letter-spacing: -.01em; }
+  .stat-sub b { color: var(--chip); }
+  .matrix { display: grid; grid-template-columns: repeat(13, 1fr); gap: 3px; max-width: 460px; margin: 4px 0 18px; }
+  .matrix i { aspect-ratio: 1; border-radius: 2px; display: block; }
+  .legend { display: flex; align-items: center; gap: 10px; font-size: .78rem; color: var(--muted); }
+  .legend .sw { display: flex; gap: 3px; }
+  .legend .sw i { width: 15px; height: 15px; border-radius: 2px; display: block; }
+  .pull { font-size: clamp(1.35rem, 3.8vw, 1.95rem); letter-spacing: -.02em; max-width: 26ch;
+    border-left: 3px solid var(--chip); padding-left: 22px; color: var(--text); }
+  .tally { margin-top: 18px; text-align: center; font-family: var(--mono); font-size: .78rem;
+           letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .tally b { color: var(--chip); font-variant-numeric: tabular-nums; }
+  .last { margin-top: 6px; text-align: center; font-family: var(--mono); font-size: .78rem;
+          color: var(--muted); min-height: 1.2em; }
+  @media (max-width: 720px) { .hero { grid-template-columns: 1fr; } .anytwo-widget { width: 240px; height: 240px; border-radius: 48px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span class="mono">Recreational Math — Any Two</span></header>
+
+  <div class="hero">
+    <div>
+      <div class="stat">169</div>
+      <p class="stat-sub">Every starting hand in hold'em. Any Two deals them one at a time — and <b>remembers every one</b>.</p>
+    </div>
+    <div>
+      <div class="anytwo-mount" id="deal-hero"></div>
+      <p class="tally"><b id="count">0</b> hands dealt on this page</p>
+      <p class="last" id="last"></p>
+      <div class="themes" id="themes" role="group" aria-label="Deck theme"></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>What it is</h2>
+    <p>A widget on your home screen that deals you two cards. Tap it and it deals two more, without opening anything.</p>
+    <p>There's no game attached — nothing to win, nobody to play against, no chips. It hands you a hand, with a small haptic tap, and then it does it again.</p>
+    <p>The difference is that it's <b>keeping count</b>. Every hand it has dealt you, filed against the 169 that exist.</p>
+  </section>
+
+  <section>
+    <h2>The matrix fills in</h2>
+    <div class="matrix" id="matrix" aria-hidden="true"></div>
+    <div class="legend"><span>cold</span><span class="sw">
+      <i style="background:#0a2418"></i><i style="background:#124a2c"></i><i style="background:#1d7d45"></i><i style="background:#4dff80"></i><i style="background:#e0b341"></i>
+    </span><span>hot</span></div>
+    <p style="margin-top:22px">The classic 13×13 grid — pairs down the diagonal, suited above, offsuit below. Cells warm as hands turn up, so the shape of your own luck builds in front of you.</p>
+    <p>Most people never finish it. Collecting all 169 takes upwards of a thousand deals, and the last few hold out a long time.</p>
+  </section>
+
+  <section>
+    <h2>And it shows you the drift</h2>
+    <p>A Variance tab compares what you've actually been dealt against what you should have been — which hands are <b>running hot</b>, which are <b>running cold</b>, and how far the whole distribution sits from expected.</p>
+    <p>Over a hundred deals it's chaos. Over a thousand it flattens out. Watching that happen to your own numbers is a better argument for variance than being told about it.</p>
+    <table>
+      <thead><tr><th>What you'll be dealt</th><th class="barcell"></th><th>How often</th></tr></thead>
+      <tbody>
+        <tr><td>Two unsuited cards</td><td class="barcell"><div class="bar"><i style="width:70.59%"></i></div></td><td>70.59%</td></tr>
+        <tr><td>Two of a suit</td><td class="barcell"><div class="bar"><i style="width:23.53%"></i></div></td><td>23.53%</td></tr>
+        <tr><td>A pair — any pair</td><td class="barcell"><div class="bar"><i style="width:5.88%"></i></div></td><td>5.88%</td></tr>
+        <tr><td>Pocket aces</td><td class="barcell"><div class="bar"><i style="width:0.45%"></i></div></td><td>0.45%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Counted across all 1,326 possible two-card deals — every one, not a sample.</p>
+  </section>
+
+  <section>
+    <h2>The waiting is the feature</h2>
+    <div class="grid3">
+      <div class="card-stat"><div class="n">1 in 17</div><div class="l">taps until some pair turns up</div></div>
+      <div class="card-stat"><div class="n">1 in 221</div><div class="l">taps until pocket aces</div></div>
+      <div class="card-stat"><div class="n">1 in 332</div><div class="l">taps until suited ace-king</div></div>
+    </div>
+    <p style="margin-top:26px">Deal enough and you earn the rank to go with it.</p>
+    <div class="badges">
+      <span class="badge"><b>Century</b> · 100</span>
+      <span class="badge"><b>Degen</b> · 500</span>
+      <span class="badge"><b>Grinder</b> · 1,000</span>
+      <span class="badge"><b>Ivey League</b> · 10,000</span>
+    </div>
+  </section>
+
+  <section>
+    <p class="pull">Not a game. A dealer, in your pocket, keeping score of nothing but itself.</p>
+  </section>
+
+  <section>
+    <h2>Get it</h2>
+    <p>Four deck themes — Classic, Four-Color, Midnight and Felt Green — each with its own app icon. Try them on the widget above; the one on your home screen follows whichever you pick in the app.</p>
+    <a class="cta" href="#">Download on the App&nbsp;Store</a>
+    <p class="note">Free. No account, no ads, nothing to buy. Your hand history stays on your device.</p>
+  </section>
+
+  <footer><a href="/">a Recreational Math joint</a></footer>
+</div>
+
+<script src="anytwo-widget.js"></script>
+<script>
+  const countEl = document.getElementById('count');
+  const lastEl = document.getElementById('last');
+  let dealt = 0;
+
+  const widget = mountAnyTwo('deal-hero', {
+    onDeal: function (a, b) {
+      countEl.textContent = ++dealt;
+      lastEl.textContent = a.rank === b.rank ? 'a pair — 1 in 17'
+        : a.suit === b.suit ? 'suited — 1 in 4'
+        : 'offsuit — the usual';
+    }
+  });
+
+  // Theme switcher — same four decks the app ships, same colour values.
+  const themeBar = document.getElementById('themes');
+  const order = ['classic', 'fourColor', 'midnight', 'feltGreen'];
+  let active = 'midnight';
+  order.forEach(function (key) {
+    const t = ANYTWO_THEMES[key];
+    const b = document.createElement('button');
+    b.className = 'theme-chip';
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(key === active));
+    b.innerHTML =
+      '<span class="swatch" style="background:' + t.card + '">' +
+        '<span style="color:' + t.suits.hearts + '">\u2665</span>' +
+        '<span style="color:' + t.suits.clubs + '">\u2663</span>' +
+      '</span>' + t.name;
+    b.addEventListener('click', function () {
+      active = key;
+      widget.setTheme(key);
+      themeBar.querySelectorAll('.theme-chip').forEach(function (el) {
+        el.setAttribute('aria-pressed', String(el === b));
+      });
+    });
+    themeBar.appendChild(b);
+  });
+
+  // Decorative tally: pairs run hottest down the diagonal, as they do in a real
+  // one, with everything else scattered.
+  const m = document.getElementById('matrix');
+  const shades = ['#0a2418', '#124a2c', '#1d7d45', '#4dff80', '#e0b341'];
+  for (let r = 0; r < 13; r++) {
+    for (let c = 0; c < 13; c++) {
+      const cell = document.createElement('i');
+      const n = r === c
+        ? 3 + Math.floor(Math.random() * 2)
+        : Math.floor(Math.random() * (Math.random() < 0.28 ? 4 : 3));
+      cell.style.background = shades[n];
+      m.appendChild(cell);
+    }
+  }
+</script>
+</body>
+</html>

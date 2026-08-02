@@ -122,3 +122,20 @@ td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weig
 footer { padding: 56px 0 64px; }
 footer a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
 footer a:hover { color: var(--text); }
+
+/* ---- theme switcher ---- */
+.themes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
+.theme-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--felt-lift); border: 1px solid var(--line); color: var(--muted);
+  border-radius: 999px; padding: 7px 14px 7px 8px; cursor: pointer;
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+  transition: border-color .15s ease, color .15s ease, background .15s ease;
+}
+.theme-chip:hover { color: var(--text); }
+.theme-chip[aria-pressed="true"] { border-color: var(--chip); color: var(--text); background: #17402b; }
+.theme-chip .swatch {
+  display: inline-flex; width: 30px; height: 20px; border-radius: 5px;
+  align-items: center; justify-content: center; gap: 1px; font-size: 10px; line-height: 1;
+  border: .5px solid rgba(255,255,255,.14);
+}

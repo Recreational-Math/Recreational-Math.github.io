@@ -25,6 +25,11 @@
   .legend .sw i { width: 15px; height: 15px; border-radius: 2px; display: block; }
   .pull { font-size: clamp(1.35rem, 3.8vw, 1.95rem); letter-spacing: -.02em; max-width: 26ch;
     border-left: 3px solid var(--chip); padding-left: 22px; color: var(--text); }
+  .tally { margin-top: 18px; text-align: center; font-family: var(--mono); font-size: .78rem;
+           letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .tally b { color: var(--chip); font-variant-numeric: tabular-nums; }
+  .last { margin-top: 6px; text-align: center; font-family: var(--mono); font-size: .78rem;
+          color: var(--muted); min-height: 1.2em; }
   @media (max-width: 720px) { .hero { grid-template-columns: 1fr; } .anytwo-widget { width: 240px; height: 240px; border-radius: 48px; } }
 </style>
 </head>
@@ -37,7 +42,12 @@
       <div class="stat">169</div>
       <p class="stat-sub">Every starting hand in hold'em. Any Two deals them one at a time — and <b>remembers every one</b>.</p>
     </div>
-    <div class="anytwo-mount" id="deal-hero"></div>
+    <div>
+      <div class="anytwo-mount" id="deal-hero"></div>
+      <p class="tally"><b id="count">0</b> hands dealt on this page</p>
+      <p class="last" id="last"></p>
+      <div class="themes" id="themes" role="group" aria-label="Deck theme"></div>
+    </div>
   </div>
 
   <section>
@@ -95,7 +105,7 @@
 
   <section>
     <h2>Get it</h2>
-    <p>Four deck themes — Classic, Four-Color, Midnight, Felt Green — each with its own app icon, and the widget follows whichever you pick.</p>
+    <p>Four deck themes — Classic, Four-Color, Midnight and Felt Green — each with its own app icon. Try them on the widget above; the one on your home screen follows whichever you pick in the app.</p>
     <a class="cta" href="#">Download on the App&nbsp;Store</a>
     <p class="note">Free. No account, no ads, nothing to buy. Your hand history stays on your device.</p>
   </section>
@@ -105,7 +115,43 @@
 
 <script src="anytwo-widget.js"></script>
 <script>
-  mountAnyTwo('deal-hero');
+  const countEl = document.getElementById('count');
+  const lastEl = document.getElementById('last');
+  let dealt = 0;
+
+  const widget = mountAnyTwo('deal-hero', {
+    onDeal: function (a, b) {
+      countEl.textContent = ++dealt;
+      lastEl.textContent = a.rank === b.rank ? 'a pair — 1 in 17'
+        : a.suit === b.suit ? 'suited — 1 in 4'
+        : 'offsuit — the usual';
+    }
+  });
+
+  // Theme switcher — same four decks the app ships, same colour values.
+  const themeBar = document.getElementById('themes');
+  const order = ['classic', 'fourColor', 'midnight', 'feltGreen'];
+  let active = 'midnight';
+  order.forEach(function (key) {
+    const t = ANYTWO_THEMES[key];
+    const b = document.createElement('button');
+    b.className = 'theme-chip';
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(key === active));
+    b.innerHTML =
+      '<span class="swatch" style="background:' + t.card + '">' +
+        '<span style="color:' + t.suits.hearts + '">\u2665</span>' +
+        '<span style="color:' + t.suits.clubs + '">\u2663</span>' +
+      '</span>' + t.name;
+    b.addEventListener('click', function () {
+      active = key;
+      widget.setTheme(key);
+      themeBar.querySelectorAll('.theme-chip').forEach(function (el) {
+        el.setAttribute('aria-pressed', String(el === b));
+      });
+    });
+    themeBar.appendChild(b);
+  });
 
   // Decorative tally: pairs run hottest down the diagonal, as they do in a real
   // one, with everything else scattered.
