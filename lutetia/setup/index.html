@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0B0C">
+<title>Lutetia setup</title>
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0B0B0C;--panel:#111214;--line:#25272B;--ink:#F1F1F2;--soft:#A3A6AD;--grey:#85888F;--amber:#F0B429;--on-amber:#261A00;--green:#3DD68C}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 15.5px/1.6 "Google Sans Code","JetBrains Mono",ui-monospace,Menlo,monospace;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+a{color:inherit}ul,ol{list-style:none;padding:0}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.top{position:sticky;top:0;z-index:5;height:60px;padding:0 max(5vw,20px);display:flex;align-items:center;gap:26px;background:var(--bg);border-bottom:1px solid var(--line);font-size:14px}
+.top a{text-decoration:none;color:var(--soft);min-height:44px;display:flex;align-items:center}.top a:hover{color:var(--ink)}
+.top .me{margin-right:auto;gap:11px;font-weight:600;font-size:16px;color:var(--ink)}.top img{border-radius:6px}
+main{max-width:1240px;margin:auto;padding:0 max(5vw,20px)}
+h1,h2{font-weight:500;letter-spacing:-.05em;line-height:1.1;text-wrap:balance}h1{font-size:clamp(1.9rem,3.6vw,3.2rem)}h2{font-size:clamp(1.7rem,3vw,2.8rem)}
+em{font-style:normal;color:var(--grey);display:block}
+.sheet{padding:48px 0 72px}
+.lead{color:var(--soft);max-width:66ch;margin-top:18px}
+.wait{display:inline-block;margin-top:22px;border:1px solid #5A4715;color:var(--amber);padding:7px 13px;font-size:14px}
+.steps{counter-reset:s;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(40px,5vw,72px);margin-top:36px}
+.steps li{counter-increment:s;border-top:1px solid var(--line);padding:22px 0 26px 44px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:22px;width:27px;height:27px;background:var(--amber);color:var(--on-amber);font-weight:700;display:grid;place-items:center;line-height:1}
+h3{font-size:17px;font-weight:600}.steps p{color:var(--soft);margin-top:6px}.steps p b,.steps p code{color:var(--ink);font-weight:500}.steps .tip{font-size:14px;margin-top:9px}
+code{font:inherit}
+.cmd{display:flex;margin-top:11px;background:var(--panel);border:1px solid var(--line)}.cmd code{flex:1;padding:11px 13px;overflow-x:auto;white-space:nowrap;font-size:14px;scrollbar-width:thin;scrollbar-color:#3A3D43 transparent}
+.cmd button{font:inherit;font-size:14px;color:var(--soft);background:none;border:0;border-left:1px solid var(--line);padding:0 14px;min-height:44px;cursor:pointer}.cmd button:hover{color:var(--ink)}
+.ref{display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(40px,5vw,72px);margin-top:20px}.ref h3{padding-bottom:9px;border-bottom:1px solid var(--line)}
+.ref li{display:grid;grid-template-columns:minmax(118px,.75fr) 1.25fr;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}.ref b{font-weight:500}.ref span{color:var(--soft)}.ref span code{color:var(--ink)}
+.why{border-top:1px solid var(--line);padding:clamp(64px,8vw,120px) 0}
+.why p{color:var(--soft);max-width:64ch;margin-top:18px;text-wrap:pretty}.why p b{color:var(--ink);font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(40px,5vw,72px);margin-top:18px}
+.list{margin-top:40px}.list li{display:grid;grid-template-columns:.7fr 1.3fr;gap:8px clamp(24px,5vw,72px);padding:19px 0;border-top:1px solid var(--line)}.list b{font-weight:600}.list span{color:var(--soft);max-width:62ch}.list span code{color:var(--ink)}
+.sign{color:var(--amber)!important}
+@media (max-width:599px){.top{gap:18px}.steps,.ref,.two{grid-template-columns:1fr}.list li{grid-template-columns:1fr}.sheet{padding-top:32px}.top .hide{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{size:A4;margin:11mm}
+  :root{color-scheme:light;--bg:#fff;--panel:#f4f4f4;--line:#ccc;--ink:#000;--soft:#333;--grey:#666;--amber:#000;--on-amber:#fff}
+  body{font-size:8.3pt;line-height:1.4}.top,.why,.cmd button,.wait{display:none}main{max-width:none;padding:0}.sheet{padding:0}
+  h1{font-size:18pt}h1 em{display:inline}.lead{margin-top:5pt;max-width:none}.steps{margin-top:9pt;gap:0 18pt}.steps li{padding:7pt 0 8pt 22pt;break-inside:avoid}.steps li::before{top:7pt;width:14pt;height:14pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  h3{font-size:9.5pt}.steps p{margin-top:2pt}.steps .tip{font-size:7.8pt;margin-top:3pt}.cmd{margin-top:4pt}.cmd code{white-space:pre-wrap;padding:3pt 5pt;font-size:7.8pt}
+  .ref{gap:10pt 18pt;margin-top:6pt}.ref h3{padding-bottom:3pt}.ref li{padding:2.5pt 0;font-size:7.9pt;gap:8pt}
+}
+</style>
+</head>
+<body>
+<header class="top"><a class="me" href="../"><img src="../icon.png" width="30" height="30" alt="">Lutetia</a><a href="#why">Why</a><a class="hide" href="#test">The test</a><a class="hide" href="#tools">Tools</a><a href="#outtakes">Outtakes</a></header>
+<main>
+<section class="sheet"><h1>Set it up. <em>Seven steps.</em></h1>
+<p class="lead">For a Linux computer and an Android phone running Android 10 or later. The phone needs a screen lock, because that's what guards your approvals.</p>
+<p class="wait">The app comes from Terry. It's an early test build, so start with a throwaway project.</p>
+<ol class="steps"><li><h3>Get both on Tailscale</h3><p>It gives your computer an address your phone can reach from anywhere, with no ports opened to the internet. Install it on the phone too, and sign in to the same account.</p><div class="cmd"><code tabindex="0">curl -fsSL https://tailscale.com/install.sh | sh</code><button type="button">Copy</button></div><div class="cmd"><code tabindex="0">sudo tailscale up</code><button type="button">Copy</button></div></li><li><h3>Turn on SSH</h3><p>This is how Lutetia gets in. Pick your Linux: Ubuntu or Debian, Fedora, then Arch.</p><div class="cmd"><code tabindex="0">sudo apt install openssh-server &amp;&amp; sudo systemctl enable --now ssh</code><button type="button">Copy</button></div><div class="cmd"><code tabindex="0">sudo dnf install openssh-server &amp;&amp; sudo systemctl enable --now sshd</code><button type="button">Copy</button></div><div class="cmd"><code tabindex="0">sudo pacman -S --needed openssh &amp;&amp; sudo systemctl enable --now sshd</code><button type="button">Copy</button></div><p class=tip>Using ufw? <code>sudo ufw allow in on tailscale0</code></p></li><li><h3>Install herdr-core</h3><p>It keeps your agents running and tells the phone what they need. The command is <code>hc</code>.</p><div class="cmd"><code tabindex="0">curl -fsSL https://releases.herdr.dev/core/install.sh | sh</code><button type="button">Copy</button></div><div class="cmd"><code tabindex="0">sudo loginctl enable-linger $USER</code><button type="button">Copy</button></div><p class=tip>The second line keeps agents alive after you log out. If <code>hc</code> isn't found, log out and back in, or add <code>~/.local/bin</code> to your PATH.</p></li><li><h3>Put Lutetia on the phone</h3><p>Terry sends you the file. In Settings, Security and privacy, turn off <b>Auto Blocker</b>. Open the file in My Files, allow the install, then turn Auto Blocker back on.</p><p class=tip>Update by installing the new file over the old one. Uninstalling deletes the phone's key.</p></li><li><h3>Add your phone's key</h3><p>In Lutetia, open Machines, tap <b>Create key</b>, then <b>Copy public key</b>. It's safe to message to yourself. On the computer, paste it in place of KEY.</p><div class="cmd"><code tabindex="0">mkdir -p -m 700 ~/.ssh &amp;&amp; echo &#x27;KEY&#x27; &gt;&gt; ~/.ssh/authorized_keys &amp;&amp; chmod 600 ~/.ssh/authorized_keys</code><button type="button">Copy</button></div><p class=tip>The private half never leaves the phone.</p></li><li><h3>Add your computer</h3><p>Tap <b>Add a host</b>. These two lines give you the Host and the User. Tap <b>Test connection</b>. If the fingerprint matches the third line, tap <b>It matches, trust it</b>. When it says Connected, tap <b>Save</b>.</p><div class="cmd"><code tabindex="0">tailscale ip -4</code><button type="button">Copy</button></div><div class="cmd"><code tabindex="0">whoami</code><button type="button">Copy</button></div><div class="cmd"><code tabindex="0">ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code><button type="button">Copy</button></div><p class=tip>Add each computer once.</p></li><li><h3>Start an agent</h3><p>Run it from a throwaway project first. It shows up in Fleet, and moves to the top when it needs you.</p><div class="cmd"><code tabindex="0">hc run --bg --name api claude</code><button type="button">Copy</button></div><div class="cmd"><code tabindex="0">hc run --bg --name web codex --no-daemon</code><button type="button">Copy</button></div><p class=tip>Codex needs <code>--no-daemon</code>, or its work happens where hc can't see it.</p></li></ol>
+<div class="ref">
+<div><h3>Every day</h3><ul><li><b>hc ls</b><span>What's running</span></li><li><b>hc attach api</b><span>Sit down at it</span></li><li><b>ctrl+\</b><span>Walk away, it keeps going</span></li><li><b>hc read api</b><span>Read what it said</span></li><li><b>hc kill api</b><span>Stop it</span></li></ul></div>
+<div><h3>Saying yes</h3><ul><li><b>Answering a question</b><span>One tap</span></li><li><b>Most commands</b><span>Fingerprint</span></li><li><b>Risky ones</b><span>Press and hold, then fingerprint</span></li><li><b>File changes, very long commands</b><span>Scroll down, press and hold, then fingerprint</span></li></ul></div>
+<div style="grid-column:1/-1"><h3>When it's stuck</h3><ul><li><b>Can't find the computer</b><span>Is Tailscale on, on both ends?</span></li><li><b>Connection refused</b><span>SSH isn't running. Step 2.</span></li><li><b>hc not found</b><span>Step 3 again. It should be in <code>~/.local/bin</code>.</span></li><li><b>Long command won't approve</b><span>Nothing was sent. Hold again, a few times if needed. The reason is at the top of the page.</span></li><li><b>Agent never needs you</b><span>Start it with <code>hc run</code>, and update Claude Code.</span></li></ul></div>
+</div></section>
+
+<section class="why" id="why"><h2>Why we're building this. <em>It's an experiment to make our perfect app for folds.</em></h2>
+<div class="two"><div><p>Coding agents work for a while, then stop and ask you something. If you're away from the desk, they wait. We both carry phones that open into a small workspace, and <b>we want the app that makes the most of that shape.</b></p>
+<p>Shut, it's one decision at a time. Open, it's your agents on one side and the work on the other.</p></div>
+<div><p><b>Does the world need it? Probably not.</b> We asked for an independent review, and it said not to build this as a year-long product. Most of the pieces already exist.</p>
+<p>We're doing it anyway, as an experiment, because we want one that fits us and we'll learn a lot making it.</p></div></div>
+<ul class="list">
+<li><b>What's already out there</b><span><a href="https://herdr.dev/mobile/">Herdr's own app</a> is free, shows who needs you and has a fold layout. <a href="https://code.claude.com/docs/en/remote-control">Claude's app</a> can approve things and notify you. <a href="https://play.google.com/store/apps/details?id=com.cosmovex.agentpager">AgentPager</a> already makes you hold to allow destructive commands.</span></li>
+<li><b>What we're trying</b><span>All of it in one place: folds first, Android and iOS, a direct connection to your own computer, and more care on riskier commands. No single part is new. The mix is the experiment.</span></li>
+<li><b>What it can't do</b><span>Make you read. In <a href="https://claude.com/blog/auto-mode-default-in-claude-code">Anthropic's test</a>, people caught 13.6% of dangerous commands and Claude Code's auto mode caught 89%. Leave auto mode on. Lutetia is for the times it still asks.</span></li>
+</ul></section>
+
+<section class="why" id="test"><h2>The first test. <em>One week, before we build more.</em></h2>
+<p>We both use the apps that already exist. Each time an agent needs you while you're away, write it down. If something about the app got in the way, write that down too.</p>
+<ul class="list">
+<li><b>Stop</b><span>If either of us is needed fewer than 10 times, or we find fewer than 3 problems between us that Lutetia would fix.</span></li>
+<li><b>Build one small thing</b><span>If the same problem keeps coming up.</span></li>
+<li><b>Keep going</b><span>If we each find 3 or more, then both prefer Lutetia after a second week with it.</span></li>
+</ul></section>
+
+<section class="why" id="tools"><h2>What it's made of. <em>And what each part is for.</em></h2>
+<ul class="list"><li><b><a href="https://herdr.dev/core/">herdr-core</a></b><span>Runs every agent in a terminal that outlives the window, and passes on what each agent says about itself. It's open source, and the whole app sits on top of it.</span></li><li><b>Claude Code and Codex</b><span>The agents doing the coding. Claude Code reports when it's working, done or waiting for a yes. Lutetia listens for that, and never guesses it from the screen.</span></li><li><b><a href="https://tailscale.com">SSH and Tailscale</a></b><span>The way in. Your phone talks straight to your machine, so there's no Lutetia account and no Lutetia server.</span></li><li><b>Kotlin and Jetpack Compose</b><span>The Android app, in Material 3. SSH goes through sshj.</span></li><li><b>SwiftUI</b><span>The iOS app, in Liquid Glass. SSH goes through Citadel, and SwiftTerm draws the terminal.</span></li><li><b>Claude, again</b><span>It writes most of the code. A second Claude that didn't write it then tries to break it, and nothing counts as done until that one gives up.</span></li><li><b>Figma</b><span>Where the two themes, Departure and Galley, were drawn.</span></li></ul></section>
+
+<section class="why" id="outtakes"><h2>Outtakes. <em>All of these really happened.</em></h2>
+<ul class="list"><li><b>The page that shouted Christmas</b><span>The first versions of this site had falling snow, a gold bow and a pixel penguin in a Santa hat. Terry's review: this is a serious app.</span></li><li><b>The fold page that broke on a fold</b><span>It passed on two screen sizes. Then Terry opened it on a folding phone, and the words ran straight over the picture. It's checked on 27 sizes now.</span></li><li><b>The wrong agent</b><span>In the first live test the list reordered mid-tap, and a reply meant for one agent went to another that was waiting for permission. hc refused it. A lot of the safety work started there.</span></li><li><b>The quotes that hid a delete</b><span>The app knew <code>rm -rf</code> was dangerous. It thought <code>rm "-rf"</code> was only a bit dangerous. That's fixed, and being checked again.</span></li><li><b>The potato</b><span>Before the app icon was a rock, it was a very overexposed potato.</span></li></ul></section>
+
+<section class="why"><h2>Where you come in. <em>You have the two things we're missing.</em></h2>
+<p>Lutetia has never met a real Linux desktop or a real Samsung Fold. <b>You have both.</b></p>
+<p>If the experiment earns it, notifications come next, then starting new sessions from the phone. If it doesn't, we'll have found out in weeks, not a year.</p>
+<p class="sign">Que, tell me what breaks.<br>Terry</p></section>
+</main>
+<script>
+document.querySelectorAll('.cmd button').forEach(b=>{const t=b.previousElementSibling.textContent;b.setAttribute('aria-label','Copy: '+t);b.onclick=async()=>{try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{getSelection().selectAllChildren(b.previousElementSibling);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1600)}});
+</script>
+</body>
+</html>

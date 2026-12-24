@@ -23,7 +23,7 @@
 }
 *{box-sizing:border-box;margin:0;min-width:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:64px;scrollbar-color:#3A3D43 var(--bg)}
+html{scroll-behavior:smooth;scroll-padding-top:64px;overflow-anchor:none;scrollbar-color:#3A3D43 var(--bg)}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:clip}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 a{color:inherit;text-decoration:none}
@@ -33,7 +33,7 @@ h1,h2{font-weight:500;letter-spacing:-.055em;line-height:1.08;text-wrap:balance}
 h1{font-size:clamp(2.3rem,4.35vw,4.5rem)}h2{font-size:clamp(1.8rem,3vw,3.1rem)}
 h1 em,h2 em{font-style:normal;color:#85888F;display:block}
 
-.top{position:fixed;inset:0 0 auto;z-index:10;height:60px;padding:0 max(5vw,20px);display:flex;align-items:center;gap:30px;background:#0B0B0CE8;border-bottom:1px solid var(--line);font-size:14px}
+.top{position:fixed;inset:0 0 auto;z-index:10;height:60px;padding:0 max(5vw,20px);display:flex;align-items:center;gap:30px;background:var(--bg);border-bottom:1px solid var(--line);font-size:14px}
 .top .me{display:flex;align-items:center;gap:11px;font-weight:600;font-size:16px;margin-right:auto;min-height:44px}
 .top img{border-radius:6px;display:block}
 .top a:not(.me){color:var(--soft);min-height:44px;display:flex;align-items:center}.top a:hover{color:var(--ink)}
@@ -46,6 +46,8 @@ h1 em,h2 em{font-style:normal;color:#85888F;display:block}
 .cap.r{left:auto;right:max(5vw,20px);width:min(37vw,560px)}
 .cap p{margin-top:24px;color:var(--soft);max-width:46ch;text-wrap:pretty}
 .cap .que{display:inline-block;margin:0 0 30px;padding:7px 14px;border:1px solid #5A4715;color:var(--amber);font-size:14px;max-width:none}
+.cap .que span{display:inline-block}
+.cap .plat{color:var(--ink);margin-top:14px}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;margin-top:32px;background:var(--amber);color:var(--on-amber);font-weight:600}
 .btn:hover{background:#FFC94D}
 
@@ -56,7 +58,7 @@ h1 em,h2 em{font-style:normal;color:#85888F;display:block}
 .R{left:0}.L{left:calc(var(--W)*-1);transform-origin:100% 50%}
 .slab i{position:absolute;width:var(--W);height:var(--H);background:linear-gradient(90deg,var(--metal2),var(--metal) 12% 88%,var(--metal2))}
 .R .slab i,.R .face{border-radius:5px 30px 30px 5px}.L .slab i,.L .face{border-radius:30px 5px 5px 30px}
-.edge{position:absolute;top:26px;bottom:26px;width:13px;background:linear-gradient(90deg,var(--metal2),var(--metal) 30% 70%,var(--metal2))}.R .edge{right:-6.5px;transform:translateZ(-6px) rotateY(90deg)}.L .edge{left:-6.5px;transform:translateZ(-6px) rotateY(90deg)}
+.edge{position:absolute;top:26px;bottom:26px;width:13px;background:linear-gradient(90deg,var(--metal2),var(--metal) 30% 70%,var(--metal2))}.R .edge{right:-7.5px;transform:translateZ(-6px) rotateY(90deg)}.L .edge{left:-7.5px;transform:translateZ(-6px) rotateY(90deg)}
 .face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--metal)}
 .R .face{padding:3px 3px 3px 0}.L .face{padding:3px 0 3px 3px}
 .L .cover{border-radius:5px 30px 30px 5px;padding:3px 3px 3px 9px;background:linear-gradient(90deg,var(--metal2),var(--metal) 3% ,var(--metal2) 4%,var(--metal))}
@@ -119,6 +121,7 @@ h1 em,h2 em{font-style:normal;color:#85888F;display:block}
 /* after the story */
 .sec{padding:clamp(76px,9.500vw,150px) max(5vw,20px);border-top:1px solid var(--line);position:relative;background:var(--bg)}
 .in{max-width:1240px;margin:auto}
+.sec .go{display:inline-flex;margin-top:12px}
 .sec p{color:var(--soft);max-width:58ch;margin-top:22px;text-wrap:pretty}
 .path{display:grid;grid-template-columns:1fr minmax(70px,.6fr) 1fr minmax(70px,.6fr) 1fr;align-items:center;margin-top:62px}
 .node{border:1px solid var(--line);background:var(--panel);padding:22px;min-height:132px}
@@ -126,6 +129,26 @@ h1 em,h2 em{font-style:normal;color:#85888F;display:block}
 .wire{height:1px;background:var(--amber);position:relative;text-align:center}.wire span{position:absolute;left:0;right:0;top:-32px;font-size:14px;color:var(--amber)}
 .steps{margin-top:22px;border:1px solid var(--line);background:var(--panel);padding:22px;font-size:14.5px;line-height:1.9;overflow-x:auto;white-space:pre}
 .steps i{font-style:normal;color:#85888F}
+.duo{display:grid;grid-template-columns:.965fr 1.42fr;gap:clamp(24px,4vw,56px);margin-top:56px;align-items:start}
+figure{container-type:inline-size}
+.fd{border:2px solid #7D8188;background:#000;position:relative;padding:1.4cqw;border-radius:4.4cqw;aspect-ratio:.965;font:400 2.28cqw/1.35 var(--ui);color:var(--on)}
+.fd::after{content:"";position:absolute;inset:0 auto 0 50%;width:4cqw;margin-left:-2cqw;background:linear-gradient(90deg,transparent,#0009 48%,#ffffff12 50%,#0009 52%,transparent);pointer-events:none}
+.fd.io{aspect-ratio:1.42;font-size:1.95cqw;border-radius:5cqw}
+.scr{height:100%;border-radius:3.2cqw;background:var(--surface);overflow:hidden;display:flex}.io .scr{border-radius:3.9cqw}
+.fd h3{font-size:2em;font-weight:500;line-height:1.2}.fd small{display:block;color:var(--dim);font-size:.9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pgl{width:50%;padding:2em 2.2em 0 1em}.an .pgl{width:calc(50% - 4.6em);padding-left:.3em;padding-right:1.7em}.io .pgl{padding-left:2em;padding-top:1.8em}
+.fd .g{display:block;font-weight:600;color:var(--dim);font-size:.95em;margin:1.1em 0 .4em}
+.i{display:flex;gap:.9em;align-items:center;background:var(--mid);padding:.85em 1em;font:600 1em/1.35 var(--mono);margin-bottom:.2em;border-radius:1.5em}.i small{font:400 .9em/1.35 var(--ui)}.i span{flex:1}.i.on{background:var(--highest)}
+.i s{width:.85em;height:.85em;flex:none;border-radius:50%}.i .w{background:var(--amber);border-radius:.2em;rotate:45deg}.i .b{background:var(--blue)}.i .k{background:var(--green)}
+.rail{width:4.6em;padding-top:5em;display:flex;flex-direction:column;gap:1.6em;align-items:center}.rail i{width:3.4em;height:1.9em;border-radius:1em;display:grid;place-items:center}.rail i::before{content:"";width:1.05em;height:1.05em;border:.16em solid var(--dim);border-radius:.25em}.rail .on{background:var(--amber-c)}.rail .on::before{border-color:var(--on-amber-c)}
+.pgr{flex:1;margin:1.6em 1.4em 1.4em 2em;display:flex;flex-direction:column}.an .pgr{background:var(--mid);border-radius:2em;padding:1.5em}.io .pgr{margin-right:.6em}
+.pgr h4{font:600 1.35em/1.3 var(--mono)}.sec .pgr p{margin:.5em 0 .8em;color:var(--on);font-size:1.15em}.pgr code{display:block;background:var(--surface);border-radius:.9em;padding:.8em .9em;font:400 .95em/1.4 var(--mono)}.io .pgr code,.io .pgr pre{background:var(--mid)}
+.fd .hr{margin:.7em 0;color:var(--on-amber-c)}.bt{display:flex;gap:.6em}.bt u{text-decoration:none;flex:1;text-align:center;padding:.85em 0;border-radius:2em;background:var(--highest);font-weight:600;white-space:nowrap}.bt .y{background:var(--amber);color:var(--on-amber);flex:2.2}
+.io .bt u:not(.y),.io .rp,.sys i{background:linear-gradient(#ffffff24,#ffffff0d);box-shadow:inset 0 0 0 1px #ffffff26}
+.pgr pre{flex:1;min-height:0;overflow:hidden;margin-top:1em;background:var(--surface);border-radius:.9em;padding:.9em;font:400 .88em/1.6 var(--mono);color:var(--dim);white-space:pre-wrap}.rp{margin-top:.8em;background:var(--highest);border-radius:2em;padding:.8em 1.2em;color:var(--dim)}
+.sys{width:5.4em;padding-top:2.2em;display:flex;flex-direction:column;align-items:center;gap:1.1em}.sys i{width:2.9em;height:2.9em;border-radius:50%}
+figcaption{margin-top:20px}figcaption b{font-size:18px;font-weight:600}.sec figcaption p{margin-top:6px}.tag{margin-left:12px;padding:3px 9px;border:1px solid #5A4715;color:var(--amber);font-size:14px}
+@media (max-width:760px){.duo{grid-template-columns:1fr;gap:44px}.fd.an{font-size:2.4cqw}}
 table{width:100%;border-collapse:collapse;margin-top:52px}
 td,th{text-align:left;padding:21px 20px 21px 0;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}
 th{color:var(--soft);font-size:14px;padding-block:10px}td:first-child{font-weight:600}
@@ -138,23 +161,43 @@ th{color:var(--soft);font-size:14px;padding-block:10px}td:first-child{font-weigh
 .end{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}.end img{width:min(100%,460px);height:auto;justify-self:center;display:block}
 
 @media (max-width:860px){
-  .top a:not(.me){display:none}
-  .cap,.cap.r{left:20px;right:20px;width:auto;top:80px;transform:none}
-  .cap p{margin-top:12px;font-size:15px;line-height:1.5}.cap .que{margin-bottom:14px;font-size:13px;padding:5px 10px}
-  h1{font-size:1.85rem}h2{font-size:1.6rem}.btn{display:none}
+  .top a:not(.me):not(.keep){display:none}
+  h1{font-size:1.85rem}h2{font-size:1.6rem}
   .path{grid-template-columns:1fr}.wire{width:1px;height:62px;margin-left:30px}.wire span{left:18px;right:auto;top:20px;white-space:nowrap}.node{min-height:0}
   .now,.end{grid-template-columns:1fr}.end img{width:240px;justify-self:start;order:-1}
   thead{display:none}tr{display:block;padding:16px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:2px 0}
+}
+/* tall screens: words first, phone underneath */
+@media (max-width:599px) and (max-aspect-ratio:11/10),(max-width:1000px) and (max-aspect-ratio:4/5){
+  .cap,.cap.r{left:20px;right:20px;width:auto;top:78px;transform:none}
+  .cap p{margin-top:12px;font-size:15px;line-height:1.5}
+  #intro{padding:84px 20px 0}
+  #intro .cap{position:static;opacity:1!important;visibility:visible!important;translate:none!important}
+  #intro h1{font-size:clamp(2rem,9.5vw,3.4rem)}#intro p{font-size:16px;margin-top:18px}
+  #intro .que{margin:0 0 24px;font-size:13px;padding:6px 11px}
+  .btn{display:none}
+}
+/* an open fold: words on one side of the hinge, phone on the other */
+@media (min-width:600px) and (max-width:1000px) and (min-aspect-ratio:4/5){
+  .cap,.cap.r{width:42vw}.cap{left:4vw}.cap.r{left:auto;right:4vw}
+  .cap p{margin-top:14px;font-size:15px;line-height:1.5}.cap .que{margin-bottom:18px;font-size:13px;padding:5px 10px}
+  .cap h1{font-size:min(4.15vw,2.3rem)}.cap h2{font-size:min(3.7vw,2rem)}.btn{margin-top:20px;min-height:46px}
+}
+/* phones on their side */
+@media (max-height:520px) and (min-aspect-ratio:11/10){
+  .cap{top:56%}.cap p{margin-top:10px;font-size:14px;line-height:1.45}.cap .que{margin-bottom:12px;font-size:12px;padding:4px 9px}
+  h1{font-size:1.65rem}h2{font-size:1.45rem}.btn{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}.hold.on i{transition-duration:1.2s!important}}
 </style>
 </head>
 <body>
-<header class="top"><a class="me" href="#top"><img src="icon.png" width="30" height="30" alt="">Lutetia</a><a href="#approvals">Approvals</a><a href="#setup">Setup</a><a href="#status">Status</a></header>
+<header class="top"><a class="me" href="#top"><img src="icon.png" width="30" height="30" alt="">Lutetia</a><a href="#folds">Folds</a><a href="#approvals">Approvals</a><a href="#setup">Setup</a><a href="#status">Status</a><a class="keep" href="setup/">Why + setup</a></header>
 <main id="top">
+<div id="intro"></div>
 <section class="track" id="track" aria-label="How it works">
   <div class="stage"><canvas id="field" aria-hidden="true"></canvas>
-    <div class="cap" data-a="-1" data-b=".1"><p class="que">Que, this one's for you. Happy holidays, Terry.</p><h1>Your agents ask. <em>Approve the risky stuff properly.</em></h1><p>See the exact command on your phone. Safe ones take a tap. Dangerous ones take your fingerprint and a deliberate hold.</p><button class="btn" id="try">Try an approval</button></div>
+    <div class="cap" id="hero" data-a="-1" data-b=".1"><p class="que"><span>Que, this one's for you.</span> <span>Happy holidays, Terry.</span></p><h1>Your agents ask. <em>Approve the risky stuff properly.</em></h1><p>See the exact command on your phone. Approving a command takes your fingerprint. Dangerous ones take a deliberate hold too.</p><p class="plat">An experiment in making our perfect app for folds, on Android and iOS.</p><button class="btn" id="try">Try an approval</button></div>
     <div class="cap" data-a=".16" data-b=".32"><h2>Read the command. <em>Then decide.</em></h2><p>This one rewrites a remote branch, so a stray tap can't approve it. Press and hold Approve on the phone.</p></div>
     <div class="cap" data-a=".48" data-b=".61"><h2>Unfold it. <em>See the whole fleet.</em></h2><p>Built for foldables first. Shut, it's a queue of decisions. Open, it's a workspace.</p></div>
     <div class="cap" data-a=".68" data-b=".8"><h2>Left: who needs you. <em>Longest wait first.</em></h2><p>Permissions and questions rise to the top. Everything that's running fine stays out of the way.</p></div>
@@ -162,7 +205,7 @@ th{color:var(--soft);font-size:14px;padding-block:10px}td:first-child{font-weigh
     <div class="rig" id="rig"><div class="glow"></div>
       <div class="half R"><div class="slab"></div><span class="edge"></span><span class="key k1"></span><span class="key k2"></span>
         <div class="face"><div class="glass"><span class="cam"></span><div class="screen"><div class="st"><span></span><svg viewBox="0 0 54 16" aria-hidden="true"><path d="M9 14 0 4a14 14 0 0 1 18 0zM22 14 36 1v13zM43 2h2V0h4v2h2v13h-8z"/></svg></div>
-          <div class="work"><div class="t"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L7.500 5.500 12 10V6.500a5.500 5.500 0 0 1 5.300 7l2 1.500A8 8 0 0 0 12 4zm0 13.500a5.500 5.500 0 0 1-5.300-7L4.700 9A8 8 0 0 0 12 20v3l4.500-4.500L12 14z"/></svg></span><div><strong>api-auth</strong><small>Running on devbox</small></div></div>
+          <div class="work"><div class="t"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L7.500 5.500 12 10V6.500a5.500 5.500 0 0 1 5.300 7l2 1.5A8 8 0 0 0 12 4zm0 13.500a5.500 5.500 0 0 1-5.300-7L4.700 9A8 8 0 0 0 12 20v3l4.5-4.5L12 14z"/></svg></span><div><strong>api-auth</strong><small>Running on devbox</small></div></div>
             <p class="rcpt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 18-6-6 1.9-1.900 4.100 4.100 9.100-9.100L20.500 7z"/></svg>Approved, received by devbox</p>
             <div class="tty"><i>$</i> git push --force-with-lease
 Enumerating objects: 14, done.
@@ -179,24 +222,34 @@ To github.com:acme/api.git
       <div class="half L" id="left"><div class="slab"></div><span class="edge"></span>
         <div class="face"><div class="glass"><div class="screen"><div class="st"><span class="clock"></span></div>
           <div class="pg"><h3>Fleet</h3><p class="host">devbox</p>
-            <p class="gr" style="padding-top:0">Needs you</p><div><div class="row"><span class="ic wait"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm7 11v2h2v-2zm1-8.500A3.500 3.500 0 0 0 8.500 9h2a1.500 1.500 0 1 1 2.300 1.300C11.600 11 11 11.700 11 13h2c0-.6.2-.9.9-1.300A3.500 3.500 0 0 0 12 5.500z"/></svg></span><div><strong>docs-search</strong><small>Postgres or SQLite for the cache?</small></div></div></div>
-            <p class="gr">Running</p><div><div class="row sel"><span class="ic "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L7.500 5.500 12 10V6.500a5.500 5.500 0 0 1 5.300 7l2 1.500A8 8 0 0 0 12 4zm0 13.500a5.500 5.500 0 0 1-5.300-7L4.700 9A8 8 0 0 0 12 20v3l4.500-4.500L12 14z"/></svg></span><div><strong>api-auth</strong><small>pnpm test auth</small></div></div><div class="row"><span class="ic "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L7.500 5.500 12 10V6.500a5.500 5.500 0 0 1 5.300 7l2 1.500A8 8 0 0 0 12 4zm0 13.500a5.500 5.500 0 0 1-5.300-7L4.700 9A8 8 0 0 0 12 20v3l4.500-4.500L12 14z"/></svg></span><div><strong>web-checkout</strong><small>Running tests, 12 of 58</small></div></div></div>
+            <p class="gr" style="padding-top:0">Needs you</p><div><div class="row"><span class="ic wait"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm7 11v2h2v-2zm1-8.500A3.500 3.500 0 0 0 8.500 9h2a1.5 1.5 0 1 1 2.300 1.300C11.600 11 11 11.700 11 13h2c0-.6.2-.9.9-1.300A3.500 3.500 0 0 0 12 5.500z"/></svg></span><div><strong>docs-search</strong><small>Postgres or SQLite for the cache?</small></div></div></div>
+            <p class="gr">Running</p><div><div class="row sel"><span class="ic "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L7.500 5.500 12 10V6.500a5.500 5.500 0 0 1 5.300 7l2 1.5A8 8 0 0 0 12 4zm0 13.500a5.500 5.500 0 0 1-5.300-7L4.700 9A8 8 0 0 0 12 20v3l4.5-4.5L12 14z"/></svg></span><div><strong>api-auth</strong><small>pnpm test auth</small></div></div><div class="row"><span class="ic "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L7.500 5.500 12 10V6.500a5.500 5.500 0 0 1 5.300 7l2 1.5A8 8 0 0 0 12 4zm0 13.500a5.500 5.500 0 0 1-5.300-7L4.700 9A8 8 0 0 0 12 20v3l4.5-4.5L12 14z"/></svg></span><div><strong>web-checkout</strong><small>Running tests, 12 of 58</small></div></div></div>
             <p class="gr">Done</p><div><div class="row"><span class="ic ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 18-6-6 1.9-1.900 4.100 4.100 9.100-9.100L20.500 7z"/></svg></span><div><strong>infra-lint</strong><small>4 files changed</small></div></div></div></div>
         </div></div><div class="crease"></div><div class="shade" id="shL"></div></div>
         <div class="face cover" id="cover" style="transform:rotateY(180deg) translateZ(12px)"><div class="glass"><span class="cam"></span><div class="screen"><div class="st"><span class="clock"></span><svg viewBox="0 0 54 16" aria-hidden="true"><path d="M9 14 0 4a14 14 0 0 1 18 0zM22 14 36 1v13zM43 2h2V0h4v2h2v13h-8z"/></svg></div>
           <div class="pg"><h3>Fleet</h3><p class="host">devbox</p>
-            <div class="ask"><div class="t"><span class="ic hand" id="askic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7v9a7 7 0 0 1-7 7h-1.500a7 7 0 0 1-5.300-2.400L1.300 14l.8-.8a1.500 1.500 0 0 1 1.900-.2L7 14.800V4.500a1.500 1.500 0 0 1 3 0V11h1V2.500a1.500 1.500 0 0 1 3 0V11h1V4a1.500 1.500 0 0 1 3 0v7.500h.5V7A1.250 1.250 0 0 1 21 7z"/></svg></span><div><strong>api-auth</strong><small id="askst">Needs you, 4 min</small></div></div>
+            <div class="ask"><div class="t"><span class="ic hand" id="askic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7v9a7 7 0 0 1-7 7h-1.5a7 7 0 0 1-5.300-2.400L1.300 14l.8-.8a1.5 1.5 0 0 1 1.900-.2L7 14.800V4.5a1.5 1.5 0 0 1 3 0V11h1V2.500a1.5 1.5 0 0 1 3 0V11h1V4a1.5 1.5 0 0 1 3 0v7.500h.5V7A1.250 1.250 0 0 1 21 7z"/></svg></span><div><strong>api-auth</strong><small id="askst">Needs you, 4 min</small></div></div>
               <h4>Wants to force-push a branch</h4><p class="cmd">git push --force-with-lease</p><p class="why">High risk</p>
               <div class="acts" id="acts"><button class="deny" id="deny">Deny</button><button class="hold" id="hold"><i></i><span id="holdText">Hold to approve</span></button></div><p class="say" id="say" role="status"></p></div>
-            <p class="gr">Running</p><div><div class="row"><span class="ic "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L7.500 5.500 12 10V6.500a5.500 5.500 0 0 1 5.300 7l2 1.500A8 8 0 0 0 12 4zm0 13.500a5.500 5.500 0 0 1-5.300-7L4.700 9A8 8 0 0 0 12 20v3l4.500-4.500L12 14z"/></svg></span><div><strong>web-checkout</strong><small>Running tests, 12 of 58</small></div></div></div></div>
+            <p class="gr">Running</p><div><div class="row"><span class="ic "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L7.500 5.500 12 10V6.500a5.500 5.500 0 0 1 5.300 7l2 1.5A8 8 0 0 0 12 4zm0 13.500a5.500 5.500 0 0 1-5.300-7L4.700 9A8 8 0 0 0 12 20v3l4.5-4.5L12 14z"/></svg></span><div><strong>web-checkout</strong><small>Running tests, 12 of 58</small></div></div></div></div>
           <div class="nav" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M3 5h2v2H3zm4 0h14v2H7zM3 11h2v2H3zm4 0h14v2H7zM3 17h2v2H3zm4 0h14v2H7z"/></svg>Fleet</span><span><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 15-5-5 1.400-1.400L10 14.200l7.600-7.600L19 8z"/></svg>Review</span><span><svg viewBox="0 0 24 24"><path d="M4 4h16v12H4zm2 2v8h12V6zM1 18h22v2H1z"/></svg>Machines</span></div></div></div><div class="shine"></div></div>
       </div></div>
   </div>
 </section>
 
+<section class="sec" id="folds"><div class="in"><h2>Made for folds. <em>On Android and iOS.</em></h2><p>Two native apps, one idea. Shut, it's a queue of decisions. Open, it's two pages: your agents on one side, the work on the other, and nothing across the hinge.</p>
+<div class="duo">
+<figure><div class="fd an" role="img" aria-label="Lutetia on an open Android foldable: the list of agents on the left, an approval on the right"><div class="scr"><div class="rail"><i class="on"></i><i></i><i></i></div><div class="pgl"><h3>Fleet</h3><b class="g">Needs you</b><div class="i on"><s class="w"></s><span>api-auth<small>Wants to force-push a branch</small></span></div><div class="i"><s class="w"></s><span>docs-search<small>Postgres or SQLite?</small></span></div><b class="g">Running</b><div class="i"><s class="b"></s><span>web-checkout<small>Running tests, 12 of 58</small></span></div><b class="g">Done</b><div class="i"><s class="k"></s><span>infra-lint<small>4 files changed</small></span></div></div><div class="pgr"><h4>api-auth</h4><p>Wants to force-push a branch</p><code>git push --force-with-lease</code><small class="hr">High risk</small><div class="bt"><u>Deny</u><u class="y">Hold to approve</u></div><pre>Rebased feat/oauth on main
+Tests pass, 41 of 41
+Asking before the push</pre><div class="rp">Reply to the agent</div></div></div></div><figcaption><b>Android</b><span class="tag">Que's</span><p>Material 3, for the Samsung Fold and other foldables.</p></figcaption></figure>
+<figure><div class="fd io" role="img" aria-label="Lutetia on an open iPhone Duo: the list of agents on the left, an approval on the right"><div class="scr"><div class="pgl"><h3>Fleet</h3><b class="g">Needs you</b><div class="i on"><s class="w"></s><span>api-auth<small>Wants to force-push a branch</small></span></div><div class="i"><s class="w"></s><span>docs-search<small>Postgres or SQLite?</small></span></div><b class="g">Running</b><div class="i"><s class="b"></s><span>web-checkout<small>Running tests, 12 of 58</small></span></div><b class="g">Done</b><div class="i"><s class="k"></s><span>infra-lint<small>4 files changed</small></span></div></div><div class="pgr"><h4>api-auth</h4><p>Wants to force-push a branch</p><code>git push --force-with-lease</code><small class="hr">High risk</small><div class="bt"><u>Deny</u><u class="y">Hold to approve</u></div><pre>Rebased feat/oauth on main
+Tests pass, 41 of 41
+Asking before the push</pre><div class="rp">Reply to the agent</div></div><div class="sys"><b>9:41</b><i></i><i></i></div></div></div><figcaption><b>iOS</b><p>Liquid Glass, for the iPhone Duo and regular iPhones.</p></figcaption></figure>
+</div></div></section>
+
 <section class="sec" id="approvals"><div class="in"><h2>The riskier the command, <em>the harder it is to approve.</em></h2><p>Every request is rated before you see it, and the rating decides what it takes to say yes.</p>
   <table><thead><tr><th>Risk</th><th>For example</th><th>What it takes</th></tr></thead><tbody>
-  <tr><td><span class="lv" aria-hidden="true"><i class="f"></i><i></i><i></i></span>Low</td><td>git status</td><td>One tap</td></tr><tr><td><span class="lv" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i></span>Medium</td><td>pnpm add jose</td><td>Your fingerprint</td></tr><tr><td><span class="lv" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i></span>High</td><td>rm -rf dist</td><td>Your fingerprint, then press and hold</td></tr></tbody></table></div></section>
+  <tr><td><span class="lv" aria-hidden="true"><i class="f"></i><i></i><i></i></span>Low</td><td>Postgres or SQLite?</td><td>Type a reply, one tap</td></tr><tr><td><span class="lv" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i></span>Medium</td><td>pnpm add jose</td><td>Your fingerprint</td></tr><tr><td><span class="lv" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i></span>High</td><td>rm -rf dist</td><td>Press and hold, then your fingerprint</td></tr></tbody></table></div></section>
 
 <section class="sec" id="setup"><div class="in"><h2>Your machines, your keys. <em>Nothing in between.</em></h2><p>Your phone connects straight to your computer over SSH. There's no account to make and no server of ours to trust.</p>
   <div class="path"><div class="node"><b>Your phone</b><span>Holds its own SSH key, locked behind your fingerprint or PIN</span></div><div class="wire"><span>SSH</span></div><div class="node"><b>Your computer</b><span>Linux on x86_64 or aarch64, or a Mac</span></div><div class="wire"><span>hc</span></div><div class="node"><b>Your agents</b><span>Claude Code, Codex and others, running in herdr-core</span></div></div>
@@ -205,31 +258,40 @@ To github.com:acme/api.git
 <i># 3. Add the key Lutetia shows you</i>          ~/.ssh/authorized_keys
 <i># 4. Start an agent</i>                         hc run claude</div></div></section>
 
-<section class="sec" id="status"><div class="in"><h2>Version one. <em>Here's where it stands.</em></h2>
+<section class="sec" id="status"><div class="in"><h2>It's an experiment. <em>Here's where it stands.</em></h2><p>Good apps already do parts of this. We're trying to make the one we'd both choose for a fold, and we'll stop if it turns out we don't need it.</p><p><a class="btn go" href="setup/">Read why, and how to set it up</a></p>
   <div class="now"><div><h3>Built</h3><ul><li>Live fleet from herdr-core over SSH</li><li>Approve, deny and reply</li><li>Live terminal view</li><li>Two-page layout for foldables</li></ul></div><div class="no"><h3>Not yet</h3><ul><li>Notifications when an agent gets stuck</li><li>Starting new sessions from the phone</li><li>Reviewing diffs</li><li>Testing on a real Samsung Fold</li></ul></div></div></div></section>
 
-<section class="sec"><div class="in end"><div><h2>Lutetia <em>Solid as a rock. Still being chiselled.</em></h2><p>Named after 21 Lutetia, an asteroid about 100 km across. In private testing on Android and iOS.</p><p class="sign">Que, looking forward to building this out with you over the next year.<br>Terry</p></div><img src="rock.webp" width="900" height="878" alt="A grey rock split open, with glowing amber inside"></div></section>
+<section class="sec"><div class="in end"><div><h2>Lutetia <em>Solid as a rock. Still being chiselled.</em></h2><p>Named after 21 Lutetia, an asteroid about 100 km across. Private test build only.</p><p class="sign">Que, looking forward to building this out with you over the next year.<br>Terry</p></div><img src="rock.webp" width="900" height="878" alt="A grey rock split open, with glowing amber inside"></div></section>
 </main>
 <script>
 {
 const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 all('.slab').forEach(s=>s.innerHTML=Array.from({length:8},(_,i)=>`<i style="transform:translateZ(${-.5-i*1.5}px)"></i>`).join(''));
-const tick=()=>{const t=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});all('.clock').forEach(c=>c.textContent=t)};tick();setInterval(tick,10000);
+const tick=()=>{const t=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});all('.clock').forEach(c=>c.textContent=t)};tick();setInterval(tick,10000);
 
 /* the scroll story */
 const W=322,H=700,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>t*t*(3-2*t),span=(p,a,b)=>ease(clamp((p-a)/(b-a)));
 let keys=[],vw,vh;
-function plan(){vw=innerWidth;vh=document.querySelector('.stage').clientHeight;
-  const m=vw<=860,y=m?vh*.185:vh*.03,S=Math.min(vh*(m?.5:.78)/H,m?vw*.8/W:9),O=Math.min(S,(m?vw*.94:vw*.52)/(2*W)),Z=Math.min(vh*(m?.62:.86)/H,m?vw*.88/W:vw*.42/W),c=m?0:vw*.22,q=m?0:vw*.19;
+const tall=matchMedia('(max-width:599px) and (max-aspect-ratio:11/10),(max-width:1000px) and (max-aspect-ratio:4/5)'),hero=$('hero'),stage=document.querySelector('.stage');
+function plan(){const m=tall.matches;
+  if(m&&hero.parentNode!==$('intro'))$('intro').append(hero);if(!m&&hero.parentNode===$('intro'))stage.insertBefore(hero,$('field').nextSibling);
+  vw=stage.clientWidth;vh=stage.clientHeight;
+  if(m){ // each pose starts below its own caption, and may run off the bottom but never up into the words
+    const e=all('.stage .cap'),fit=(n,wide,need)=>{const top=78+e[n].offsetHeight+22,s=Math.min(vw*wide,wide<.9?380:760)/(n?n===1?2*W:W:W),k=Math.min(s,(vh-top-14)/(H*need));return[Math.max(top+H*k/2,top+(vh-top)/2)-vh/2,k]};
+    const [y1,S]=fit(0,.84,.66),[y2,O]=fit(1,.92,.72),[y3,Z]=fit(2,.86,.62),[y4,X]=fit(3,.86,.62),y0=78+H*S/2-vh/2;
+    keys=[[0,180,0,y0,S,-18,5,2],[.14,180,0,y1,S,0,0,0],[.32,180,0,y1,S,0,0,0],[.5,0,0,y2,O,0,0,0],[.6,0,0,y2,O,0,0,0],
+      [.7,0,W/2*Z,y3,Z,0,0,0],[.8,0,W/2*Z,y3,Z,0,0,0],[.89,0,-W/2*X,y4,X,0,0,0],[1,0,-W/2*X,y4,X,0,0,0]];return}
+  const room=vh-60,y=30,S=Math.min(room*.86/H,vw*.36/W),fold=vw<=1000,O=Math.min(room*.88/H,vw*(fold?.44:.5)/(2*W)),Z=Math.min(room*.92/H,vw*.42/W),c=vw*(fold?.25:.22),q=vw*(fold?.26:.19);
   //        p    hinge x   y  scale ry  rx rz     (x is where the middle of the visible phone sits)
-  keys=[[0,180,c,y,S*.95,-32,8,4],[.14,180,c,y,S,0,0,0],[.32,180,c,y,S,0,0,0],[.5,0,m?0:vw*.2,y,O,-9,6,0],[.6,0,m?0:vw*.2,y,O,0,0,0],
+  keys=[[0,180,c,y,S*.95,-32,8,4],[.14,180,c,y,S,0,0,0],[.32,180,c,y,S,0,0,0],[.5,0,vw*(fold?.25:.21),y,O,-9,6,0],[.6,0,vw*(fold?.25:.21),y,O,0,0,0],
         [.7,0,q+W/2*Z,y,Z,0,0,0],[.8,0,q+W/2*Z,y,Z,0,0,0],[.89,0,-q-W/2*Z,y,Z,0,0,0],[1,0,-q-W/2*Z,y,Z,0,0,0]]}
+document.fonts?.ready.then(()=>size());
 const caps=all('.cap').map(e=>({e,a:+e.dataset.a,b:+e.dataset.b}));
 function pose(p,time){
   let i=0;while(i<keys.length-2&&p>keys[i+1][0])i++;
   const A=keys[i],B=keys[i+1],t=ease(clamp((p-A[0])/(B[0]-A[0]))),k=A.map((v,j)=>v+(B[j]-v)*t),[,h,x,y,s,ry,rx,rz]=k,shut=h/180;
-  const bob=calm?0:Math.sin(time/1400)*7*(1-span(p,0,.12));
+  const bob=calm?0:(tall.matches?0:Math.sin(time/1400)*7)*(1-span(p,0,.12));
   $('rig').style.transform=`translate3d(${x-shut*W/2*s}px,${y+bob}px,0) scale(${s}) translateX(${shut*W/2}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) translateX(${-shut*W/2}px)`;
   $('left').style.transform=`rotateY(${h}deg)`;
   const mid=Math.sin(h*Math.PI/180);$('shL').style.opacity=mid*.55;$('shR').style.opacity=clamp(shut*1.1)*.75;
@@ -238,7 +300,7 @@ function pose(p,time){
 field(p,time);
 }
 const track=$('track'),goal=()=>clamp(-track.getBoundingClientRect().top/(track.offsetHeight-vh));
-let now=0;function frame(t){const g=goal();now+=(g-now)*(calm?1:.13);if(Math.abs(g-now)<.0002)now=g;if(track.getBoundingClientRect().bottom>-50)pose(now,t);requestAnimationFrame(frame)}
+let now=0,last=0;function frame(t){const g=goal();now+=(g-now)*(calm?1:1-Math.exp(-(t-last)/115));last=t;if(Math.abs(g-now)<.0002)now=g;if(track.getBoundingClientRect().bottom>-50)pose(now,t);requestAnimationFrame(frame)}
 let gliding=0;function glide(p,ms){const from=scrollY,to=track.offsetTop+p*(track.offsetHeight-vh),id=++gliding,t0=performance.now();
   if(calm)return scrollTo(0,to);
   (function go(t){if(id!==gliding)return;const k=clamp((t-t0)/ms);scrollTo({top:from+(to-from)*ease(k),behavior:'instant'});if(k<1)requestAnimationFrame(go)})(t0)}
@@ -261,15 +323,22 @@ $('try').onclick=()=>glide(.23,1500);
 
 /* the field: every square is an agent. One is waiting for you. */
 const cv=$('field'),cx=cv.getContext('2d');let cells=[],hot,green=0;
-function size(){plan();const d=Math.min(2,devicePixelRatio||1),g=vw<=860?26:34;cv.width=vw*d;cv.height=vh*d;cx.setTransform(d,0,0,d,0,0);
-  cells=[];for(let y=g*2.500;y<vh;y+=g)for(let x=g/2;x<vw;x+=g){const n=Math.abs(Math.sin(x*12.9898+y*78.233)*43758.5453)%1,e=Math.hypot((x-vw*(vw<=860?.5:.72))/vw*1.25,(y-vh*.5)/vh);cells.push({x,y,n,e})}
-  hot=cells.reduce((a,c)=>{const k=Math.hypot(c.x-vw*(vw<=860?.12:.5),c.y-vh*(vw<=860?.46:.24));return k<a.k?{k,c}:a},{k:1e9}).c}
+function size(){plan();const d=Math.min(2,devicePixelRatio||1),g=tall.matches?26:34;cv.width=vw*d;cv.height=vh*d;cx.setTransform(d,0,0,d,0,0);
+  cells=[];for(let y=g*2.500;y<vh;y+=g)for(let x=g/2;x<vw;x+=g){const n=Math.abs(Math.sin(x*12.9898+y*78.233)*43758.5453)%1,e=Math.hypot((x-vw*(tall.matches?.5:.72))/vw*1.25,(y-vh*.5)/vh);cells.push({x,y,n,e})}
+  hot=cells.reduce((a,c)=>{const k=Math.hypot(c.x-vw*(tall.matches?.12:.5),c.y-vh*(tall.matches?.46:.24));return k<a.k?{k,c}:a},{k:1e9}).c}
 function field(p,t){cx.clearRect(0,0,vw,vh);const fade=1-span(p,.62,.7)*.6;
   for(const c of cells){const live=c.n>.93,pulse=calm?.6:.5+.5*Math.sin(t/900+c.n*400);let a=(.05+c.n*.2)*clamp(1.15-c.e*1.05);
     cx.fillStyle=live?'#56B4E9':'#B9BCC4';if(live)a=(.14+.4*pulse)*clamp(1.2-c.e);if(c===hot)continue;cx.globalAlpha=a*fade;cx.fillRect(c.x-3,c.y-3,6,6)}
   if(!hot)return;const q=calm?.5:(t/1700)%1;cx.fillStyle=cx.strokeStyle=green?'#3DD68C':'#F0B429';cx.globalAlpha=fade;cx.fillRect(hot.x-6,hot.y-6,12,12);
-  if(!green){const s=12+q*34;cx.globalAlpha=(1-q)*.8*fade;cx.lineWidth=1.500;cx.strokeRect(hot.x-s/2,hot.y-s/2,s,s)}cx.globalAlpha=1}
-size();addEventListener('resize',size);requestAnimationFrame(frame);
+  if(!green){const s=12+q*34;cx.globalAlpha=(1-q)*.8*fade;cx.lineWidth=1.5;cx.strokeRect(hot.x-s/2,hot.y-s/2,s,s)}cx.globalAlpha=1}
+size();
+/* folding or unfolding the device keeps your place in the story */
+let shape='',held=-1,settle=0;const form=()=>innerWidth+(tall.matches?'t':'s');shape=form();
+addEventListener('scroll',()=>{if(!settle&&form()===shape)held=track.getBoundingClientRect().top>0?-1:goal()},{passive:true});
+function refit(){const p=held;size();if(p>=0&&p<1){now=p;scrollTo({top:track.offsetTop+p*(track.offsetHeight-vh),behavior:'instant'})}}
+function turned(){if(form()===shape&&!settle)return size();shape=form();refit();clearTimeout(settle);settle=setTimeout(()=>{shape=form();refit();settle=0},160)}
+addEventListener('resize',turned);tall.addEventListener('change',turned);
+requestAnimationFrame(frame);
 }
 </script>
 </body>
