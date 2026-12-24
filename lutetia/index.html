@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0B0C">
+<title>Lutetia</title>
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0B0B0C;--panel:#111214;--line:#25272B;--ink:#F1F1F2;--soft:#9A9DA4;--metal:#8E9299;--metal2:#3A3D43;
+  /* the app: Galley Midnight */
+  --amber:#F0B429;--on-amber:#261A00;--amber-c:#4A3600;--on-amber-c:#FFE08F;
+  --surface:#07090D;--mid:#10141B;--high:#171C25;--highest:#1E2430;--on:#D8DEE6;--dim:#8A95A3;
+  --blue:#56B4E9;--blue-c:#0F3550;--green:#3DD68C;--green-c:#0D4430;--red:#FF6B5B;
+  --mono:"Google Sans Code","JetBrains Mono",ui-monospace,Menlo,monospace;--ui:"Google Sans Flex","Google Sans",Roboto,system-ui,sans-serif;
+  --W:322px;--H:700px;
+}
+*{box-sizing:border-box;margin:0;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:64px;scrollbar-color:#3A3D43 var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--amber);color:var(--on-amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+h1,h2{font-weight:500;letter-spacing:-.055em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.3rem,4.35vw,4.5rem)}h2{font-size:clamp(1.8rem,3vw,3.1rem)}
+h1 em,h2 em{font-style:normal;color:#85888F;display:block}
+
+.top{position:fixed;inset:0 0 auto;z-index:10;height:60px;padding:0 max(5vw,20px);display:flex;align-items:center;gap:30px;background:#0B0B0CE8;border-bottom:1px solid var(--line);font-size:14px}
+.top .me{display:flex;align-items:center;gap:11px;font-weight:600;font-size:16px;margin-right:auto;min-height:44px}
+.top img{border-radius:6px;display:block}
+.top a:not(.me){color:var(--soft);min-height:44px;display:flex;align-items:center}.top a:hover{color:var(--ink)}
+
+/* the story */
+.track{height:660vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:2100px}
+#field{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;z-index:3;left:max(5vw,20px);top:52%;width:min(41vw,660px);transform:translateY(-50%);opacity:0;visibility:hidden}
+.cap.r{left:auto;right:max(5vw,20px);width:min(37vw,560px)}
+.cap p{margin-top:24px;color:var(--soft);max-width:46ch;text-wrap:pretty}
+.cap .que{display:inline-block;margin:0 0 30px;padding:7px 14px;border:1px solid #5A4715;color:var(--amber);font-size:14px;max-width:none}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;margin-top:32px;background:var(--amber);color:var(--on-amber);font-weight:600}
+.btn:hover{background:#FFC94D}
+
+/* the phone */
+.rig,.half,.slab{position:absolute;transform-style:preserve-3d}
+.rig{left:50%;top:50%;width:0;height:0}
+.half{width:var(--W);height:var(--H);top:calc(var(--H)/-2)}
+.R{left:0}.L{left:calc(var(--W)*-1);transform-origin:100% 50%}
+.slab i{position:absolute;width:var(--W);height:var(--H);background:linear-gradient(90deg,var(--metal2),var(--metal) 12% 88%,var(--metal2))}
+.R .slab i,.R .face{border-radius:5px 30px 30px 5px}.L .slab i,.L .face{border-radius:30px 5px 5px 30px}
+.edge{position:absolute;top:26px;bottom:26px;width:13px;background:linear-gradient(90deg,var(--metal2),var(--metal) 30% 70%,var(--metal2))}.R .edge{right:-6.5px;transform:translateZ(-6px) rotateY(90deg)}.L .edge{left:-6.5px;transform:translateZ(-6px) rotateY(90deg)}
+.face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--metal)}
+.R .face{padding:3px 3px 3px 0}.L .face{padding:3px 0 3px 3px}
+.L .cover{border-radius:5px 30px 30px 5px;padding:3px 3px 3px 9px;background:linear-gradient(90deg,var(--metal2),var(--metal) 3% ,var(--metal2) 4%,var(--metal))}
+.glass{height:100%;background:#000;position:relative;overflow:hidden}
+.R .glass{border-radius:0 27px 27px 0;padding:8px 8px 8px 0}.L .glass{border-radius:27px 0 0 27px;padding:8px 0 8px 8px}
+.L .cover .glass{border-radius:3px 27px 27px 3px;padding:8px}
+.screen{height:100%;background:var(--surface);color:var(--on);overflow:hidden;position:relative;font:400 14px/1.4 var(--ui);display:flex;flex-direction:column}
+.R .screen{border-radius:0 20px 20px 0}.L .screen{border-radius:20px 0 0 20px}.L .cover .screen{border-radius:3px 20px 20px 3px}
+.cam{position:absolute;top:19px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#27324a 0 25%,#000 45%);box-shadow:0 0 0 2px #000;z-index:2}
+.cover .cam{left:calc(50% - 6px)}.R .cam{right:88px}
+.shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#ffffff17 0 22%,#ffffff05 34%,transparent 35%);z-index:3}
+.crease{position:absolute;inset:0;pointer-events:none;z-index:3}
+.L .crease{background:linear-gradient(270deg,#0008,#ffffff12 5%,transparent 13%)}.R .crease{background:linear-gradient(90deg,#0008,#ffffff12 5%,transparent 13%)}
+.shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4}
+.key{position:absolute;right:-3px;width:4px;border-radius:0 2px 2px 0;background:var(--metal2);transform:translateZ(-6px)}
+.k1{top:150px;height:86px}.k2{top:262px;height:52px}
+.shadow{position:absolute;top:calc(var(--H)/2 + 26px);height:36px;border-radius:50%;background:#000;filter:blur(20px);opacity:.42}
+
+
+.shadow{display:none}
+.glow{position:absolute;width:900px;height:900px;left:-450px;top:-450px;background:radial-gradient(closest-side,#2A2C3199,transparent);transform:translateZ(-160px)}
+/* app */
+.st{display:flex;justify-content:space-between;align-items:center;padding:11px 20px 0;font-size:12.5px;font-weight:600;height:32px}
+.st svg{height:12px;fill:currentColor}
+.pg{padding:20px 13px 14px;flex:1;overflow:hidden}
+.pg h3{font-size:31px;line-height:1.1;font-weight:680;letter-spacing:-.02em;padding:0 7px}
+.host{display:flex;align-items:center;gap:7px;color:var(--dim);font-size:13px;padding:5px 7px 15px}
+.host::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.gr{font-size:13px;font-weight:600;color:var(--dim);padding:18px 7px 7px}
+.row{display:flex;gap:12px;align-items:center;background:var(--mid);padding:12px 13px;border-radius:5px;margin-top:3px}
+.row:first-of-type{border-radius:22px 22px 5px 5px}.row:last-child{border-radius:5px 5px 22px 22px}.row:only-child{border-radius:22px}
+.row strong,.ask strong{display:block;font:600 14.5px/1.35 var(--mono)}.row small,.ask small{font-size:13px;color:var(--dim)}
+.ic{width:40px;height:40px;flex:none;border-radius:20px;display:grid;place-items:center;background:var(--blue-c);color:var(--blue)}
+.ic svg{width:21px;height:21px;fill:currentColor}.ic.ok{background:var(--green-c);color:var(--green)}.ic.hand{border-radius:14px;background:var(--amber-c);color:var(--on-amber-c)}
+.ask{background:var(--high);border-radius:26px;padding:15px}
+.ask .t{display:flex;gap:12px;align-items:center}
+.ask h4{font-size:19px;line-height:1.25;font-weight:620;margin:14px 0 10px}
+.cmd{font:400 14px/1.5 var(--mono);background:var(--surface);border-radius:13px;padding:10px 13px}
+.why{font-size:13px;color:var(--dim);margin:9px 2px 13px}
+.acts{display:grid;grid-template-columns:1fr 2fr;gap:7px}
+.acts button{min-height:56px;border-radius:28px;font-weight:650;font-size:15px;transition:border-radius .25s}
+.deny{background:var(--highest)}
+.hold{position:relative;overflow:hidden;background:var(--amber);color:var(--on-amber);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none!important}
+.hold i{position:absolute;inset:0;background:var(--green);clip-path:inset(0 100% 0 0);transition:clip-path .25s}
+.hold.on{border-radius:14px}.hold.on i{clip-path:inset(0);transition:clip-path 1.2s linear}.hold span{position:relative}
+.acts :focus-visible{outline-color:#fff;outline-offset:2px}
+.say{font-size:13px;color:var(--on-amber-c);padding:10px 2px 0}.say:empty{display:none}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;background:var(--mid);padding:8px 0 14px;font-size:11.5px;color:var(--dim)}
+.nav svg{display:block;width:52px;height:28px;padding:4px 0;margin:0 auto 3px;border-radius:14px;fill:currentColor}.nav :first-child{color:var(--on)}.nav :first-child svg{background:var(--highest)}
+
+.ic.wait{border-radius:14px;background:var(--amber-c);color:var(--on-amber-c)}
+.row.sel{background:var(--highest)}
+.work{flex:1;margin:4px 12px 12px 6px;background:var(--mid);border-radius:26px;padding:18px 16px 14px;display:flex;flex-direction:column}
+.work .t{display:flex;gap:12px;align-items:center}.work strong{display:block;font:600 14.5px/1.35 var(--mono)}.work small{font-size:13px;color:var(--dim)}
+.rcpt{display:flex;align-items:center;gap:8px;font-size:13px;margin:16px 0 12px;color:var(--green)}.rcpt svg{width:17px;height:17px;fill:currentColor}
+.tty{flex:1;background:var(--surface);border-radius:16px;padding:14px;font:400 12px/1.65 var(--mono);color:var(--on);white-space:pre-wrap;overflow:hidden}
+.tty i{font-style:normal;color:var(--dim)}.tty b{font-weight:400;color:var(--green)}
+.rep{margin-top:10px;height:50px;border-radius:25px;background:var(--highest);color:var(--dim);display:flex;align-items:center;padding:0 18px;font-size:14px}
+
+/* after the story */
+.sec{padding:clamp(76px,9.500vw,150px) max(5vw,20px);border-top:1px solid var(--line);position:relative;background:var(--bg)}
+.in{max-width:1240px;margin:auto}
+.sec p{color:var(--soft);max-width:58ch;margin-top:22px;text-wrap:pretty}
+.path{display:grid;grid-template-columns:1fr minmax(70px,.6fr) 1fr minmax(70px,.6fr) 1fr;align-items:center;margin-top:62px}
+.node{border:1px solid var(--line);background:var(--panel);padding:22px;min-height:132px}
+.node b{display:block;font-weight:600;font-size:18px}.node span{display:block;color:var(--soft);font-size:14.5px;margin-top:8px;line-height:1.55}
+.wire{height:1px;background:var(--amber);position:relative;text-align:center}.wire span{position:absolute;left:0;right:0;top:-32px;font-size:14px;color:var(--amber)}
+.steps{margin-top:22px;border:1px solid var(--line);background:var(--panel);padding:22px;font-size:14.5px;line-height:1.9;overflow-x:auto;white-space:pre}
+.steps i{font-style:normal;color:#85888F}
+table{width:100%;border-collapse:collapse;margin-top:52px}
+td,th{text-align:left;padding:21px 20px 21px 0;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}
+th{color:var(--soft);font-size:14px;padding-block:10px}td:first-child{font-weight:600}
+.lv{display:inline-flex;gap:4px;margin-right:14px}.lv i{width:9px;height:9px;background:var(--line)}.lv .f{background:var(--amber)}
+.now{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px);margin-top:52px}
+.now h3{font-size:16px;font-weight:600;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.now ul{list-style:none;padding:0}.now li{padding:14px 0 14px 26px;border-bottom:1px solid var(--line);position:relative;color:var(--soft)}
+.now li::before{content:"";position:absolute;left:0;top:23px;width:9px;height:9px;background:var(--green)}.now .no li::before{background:none;box-shadow:inset 0 0 0 1.5px #85888F}
+.sec .sign{margin-top:44px;padding-top:26px;border-top:1px solid var(--line);color:var(--amber)}
+.end{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}.end img{width:min(100%,460px);height:auto;justify-self:center;display:block}
+
+@media (max-width:860px){
+  .top a:not(.me){display:none}
+  .cap,.cap.r{left:20px;right:20px;width:auto;top:80px;transform:none}
+  .cap p{margin-top:12px;font-size:15px;line-height:1.5}.cap .que{margin-bottom:14px;font-size:13px;padding:5px 10px}
+  h1{font-size:1.85rem}h2{font-size:1.6rem}.btn{display:none}
+  .path{grid-template-columns:1fr}.wire{width:1px;height:62px;margin-left:30px}.wire span{left:18px;right:auto;top:20px;white-space:nowrap}.node{min-height:0}
+  .now,.end{grid-template-columns:1fr}.end img{width:240px;justify-self:start;order:-1}
+  thead{display:none}tr{display:block;padding:16px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:2px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}.hold.on i{transition-duration:1.2s!important}}
+</style>
+</head>
+<body>
+<header class="top"><a class="me" href="#top"><img src="icon.png" width="30" height="30" alt="">Lutetia</a><a href="#approvals">Approvals</a><a href="#setup">Setup</a><a href="#status">Status</a></header>
+<main id="top">
+<section class="track" id="track" aria-label="How it works">
+  <div class="stage"><canvas id="field" aria-hidden="true"></canvas>
+    <div class="cap" data-a="-1" data-b=".1"><p class="que">Que, this one's for you. Happy holidays, Terry.</p><h1>Your agents ask. <em>Approve the risky stuff properly.</em></h1><p>See the exact command on your phone. Safe ones take a tap. Dangerous ones take your fingerprint and a deliberate hold.</p><button class="btn" id="try">Try an approval</button></div>
+    <div class="cap" data-a=".16" data-b=".32"><h2>Read the command. <em>Then decide.</em></h2><p>This one rewrites a remote branch, so a stray tap can't approve it. Press and hold Approve on the phone.</p></div>
+    <div class="cap" data-a=".48" data-b=".61"><h2>Unfold it. <em>See the whole fleet.</em></h2><p>Built for foldables first. Shut, it's a queue of decisions. Open, it's a workspace.</p></div>
+    <div class="cap" data-a=".68" data-b=".8"><h2>Left: who needs you. <em>Longest wait first.</em></h2><p>Permissions and questions rise to the top. Everything that's running fine stays out of the way.</p></div>
+    <div class="cap r" data-a=".87" data-b="2"><h2>Right: the work. <em>Live from the terminal.</em></h2><p>See that your answer reached the machine, watch what the agent does next, and reply if it asks.</p></div>
+    <div class="rig" id="rig"><div class="glow"></div>
+      <div class="half R"><div class="slab"></div><span class="edge"></span><span class="key k1"></span><span class="key k2"></span>
+        <div class="face"><div class="glass"><span class="cam"></span><div class="screen"><div class="st"><span></span><svg viewBox="0 0 54 16" aria-hidden="true"><path d="M9 14 0 4a14 14 0 0 1 18 0zM22 14 36 1v13zM43 2h2V0h4v2h2v13h-8z"/></svg></div>
+          <div class="work"><div class="t"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L7.500 5.500 12 10V6.500a5.500 5.500 0 0 1 5.300 7l2 1.500A8 8 0 0 0 12 4zm0 13.500a5.500 5.500 0 0 1-5.300-7L4.700 9A8 8 0 0 0 12 20v3l4.500-4.500L12 14z"/></svg></span><div><strong>api-auth</strong><small>Running on devbox</small></div></div>
+            <p class="rcpt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 18-6-6 1.9-1.900 4.100 4.100 9.100-9.100L20.500 7z"/></svg>Approved, received by devbox</p>
+            <div class="tty"><i>$</i> git push --force-with-lease
+Enumerating objects: 14, done.
+Writing objects: 100% (8/8), done.
+To github.com:acme/api.git
+ + 4f1c2aa...9be07d3 feat/oauth
+<b>Push complete.</b>
+
+<i>$</i> pnpm test auth
+ <b>pass</b> token.test.ts
+ <b>pass</b> refresh.test.ts
+ <i>run</i>  callback.test.ts</div><div class="rep">Reply to the agent</div></div>
+        </div></div><div class="crease"></div><div class="shade" id="shR"></div></div></div>
+      <div class="half L" id="left"><div class="slab"></div><span class="edge"></span>
+        <div class="face"><div class="glass"><div class="screen"><div class="st"><span class="clock"></span></div>
+          <div class="pg"><h3>Fleet</h3><p class="host">devbox</p>
+            <p class="gr" style="padding-top:0">Needs you</p><div><div class="row"><span class="ic wait"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm7 11v2h2v-2zm1-8.500A3.500 3.500 0 0 0 8.500 9h2a1.500 1.500 0 1 1 2.300 1.300C11.600 11 11 11.700 11 13h2c0-.6.2-.9.9-1.300A3.500 3.500 0 0 0 12 5.500z"/></svg></span><div><strong>docs-search</strong><small>Postgres or SQLite for the cache?</small></div></div></div>
+            <p class="gr">Running</p><div><div class="row sel"><span class="ic "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L7.500 5.500 12 10V6.500a5.500 5.500 0 0 1 5.300 7l2 1.500A8 8 0 0 0 12 4zm0 13.500a5.500 5.500 0 0 1-5.300-7L4.700 9A8 8 0 0 0 12 20v3l4.500-4.500L12 14z"/></svg></span><div><strong>api-auth</strong><small>pnpm test auth</small></div></div><div class="row"><span class="ic "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L7.500 5.500 12 10V6.500a5.500 5.500 0 0 1 5.300 7l2 1.500A8 8 0 0 0 12 4zm0 13.500a5.500 5.500 0 0 1-5.300-7L4.700 9A8 8 0 0 0 12 20v3l4.500-4.500L12 14z"/></svg></span><div><strong>web-checkout</strong><small>Running tests, 12 of 58</small></div></div></div>
+            <p class="gr">Done</p><div><div class="row"><span class="ic ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 18-6-6 1.9-1.900 4.100 4.100 9.100-9.100L20.500 7z"/></svg></span><div><strong>infra-lint</strong><small>4 files changed</small></div></div></div></div>
+        </div></div><div class="crease"></div><div class="shade" id="shL"></div></div>
+        <div class="face cover" id="cover" style="transform:rotateY(180deg) translateZ(12px)"><div class="glass"><span class="cam"></span><div class="screen"><div class="st"><span class="clock"></span><svg viewBox="0 0 54 16" aria-hidden="true"><path d="M9 14 0 4a14 14 0 0 1 18 0zM22 14 36 1v13zM43 2h2V0h4v2h2v13h-8z"/></svg></div>
+          <div class="pg"><h3>Fleet</h3><p class="host">devbox</p>
+            <div class="ask"><div class="t"><span class="ic hand" id="askic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7v9a7 7 0 0 1-7 7h-1.500a7 7 0 0 1-5.300-2.400L1.300 14l.8-.8a1.500 1.500 0 0 1 1.900-.2L7 14.800V4.500a1.500 1.500 0 0 1 3 0V11h1V2.500a1.500 1.500 0 0 1 3 0V11h1V4a1.500 1.500 0 0 1 3 0v7.500h.5V7A1.250 1.250 0 0 1 21 7z"/></svg></span><div><strong>api-auth</strong><small id="askst">Needs you, 4 min</small></div></div>
+              <h4>Wants to force-push a branch</h4><p class="cmd">git push --force-with-lease</p><p class="why">High risk</p>
+              <div class="acts" id="acts"><button class="deny" id="deny">Deny</button><button class="hold" id="hold"><i></i><span id="holdText">Hold to approve</span></button></div><p class="say" id="say" role="status"></p></div>
+            <p class="gr">Running</p><div><div class="row"><span class="ic "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L7.500 5.500 12 10V6.500a5.500 5.500 0 0 1 5.300 7l2 1.500A8 8 0 0 0 12 4zm0 13.500a5.500 5.500 0 0 1-5.300-7L4.700 9A8 8 0 0 0 12 20v3l4.500-4.500L12 14z"/></svg></span><div><strong>web-checkout</strong><small>Running tests, 12 of 58</small></div></div></div></div>
+          <div class="nav" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M3 5h2v2H3zm4 0h14v2H7zM3 11h2v2H3zm4 0h14v2H7zM3 17h2v2H3zm4 0h14v2H7z"/></svg>Fleet</span><span><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 15-5-5 1.400-1.400L10 14.200l7.600-7.600L19 8z"/></svg>Review</span><span><svg viewBox="0 0 24 24"><path d="M4 4h16v12H4zm2 2v8h12V6zM1 18h22v2H1z"/></svg>Machines</span></div></div></div><div class="shine"></div></div>
+      </div></div>
+  </div>
+</section>
+
+<section class="sec" id="approvals"><div class="in"><h2>The riskier the command, <em>the harder it is to approve.</em></h2><p>Every request is rated before you see it, and the rating decides what it takes to say yes.</p>
+  <table><thead><tr><th>Risk</th><th>For example</th><th>What it takes</th></tr></thead><tbody>
+  <tr><td><span class="lv" aria-hidden="true"><i class="f"></i><i></i><i></i></span>Low</td><td>git status</td><td>One tap</td></tr><tr><td><span class="lv" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i></span>Medium</td><td>pnpm add jose</td><td>Your fingerprint</td></tr><tr><td><span class="lv" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i></span>High</td><td>rm -rf dist</td><td>Your fingerprint, then press and hold</td></tr></tbody></table></div></section>
+
+<section class="sec" id="setup"><div class="in"><h2>Your machines, your keys. <em>Nothing in between.</em></h2><p>Your phone connects straight to your computer over SSH. There's no account to make and no server of ours to trust.</p>
+  <div class="path"><div class="node"><b>Your phone</b><span>Holds its own SSH key, locked behind your fingerprint or PIN</span></div><div class="wire"><span>SSH</span></div><div class="node"><b>Your computer</b><span>Linux on x86_64 or aarch64, or a Mac</span></div><div class="wire"><span>hc</span></div><div class="node"><b>Your agents</b><span>Claude Code, Codex and others, running in herdr-core</span></div></div>
+  <div class="steps" tabindex="0" role="region" aria-label="Setup steps"><i># 1. Install herdr-core on the computer</i>     herdr.dev
+<i># 2. Turn on SSH, reachable from your phone</i> Tailscale works well
+<i># 3. Add the key Lutetia shows you</i>          ~/.ssh/authorized_keys
+<i># 4. Start an agent</i>                         hc run claude</div></div></section>
+
+<section class="sec" id="status"><div class="in"><h2>Version one. <em>Here's where it stands.</em></h2>
+  <div class="now"><div><h3>Built</h3><ul><li>Live fleet from herdr-core over SSH</li><li>Approve, deny and reply</li><li>Live terminal view</li><li>Two-page layout for foldables</li></ul></div><div class="no"><h3>Not yet</h3><ul><li>Notifications when an agent gets stuck</li><li>Starting new sessions from the phone</li><li>Reviewing diffs</li><li>Testing on a real Samsung Fold</li></ul></div></div></div></section>
+
+<section class="sec"><div class="in end"><div><h2>Lutetia <em>Solid as a rock. Still being chiselled.</em></h2><p>Named after 21 Lutetia, an asteroid about 100 km across. In private testing on Android and iOS.</p><p class="sign">Que, looking forward to building this out with you over the next year.<br>Terry</p></div><img src="rock.webp" width="900" height="878" alt="A grey rock split open, with glowing amber inside"></div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+all('.slab').forEach(s=>s.innerHTML=Array.from({length:8},(_,i)=>`<i style="transform:translateZ(${-.5-i*1.5}px)"></i>`).join(''));
+const tick=()=>{const t=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});all('.clock').forEach(c=>c.textContent=t)};tick();setInterval(tick,10000);
+
+/* the scroll story */
+const W=322,H=700,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>t*t*(3-2*t),span=(p,a,b)=>ease(clamp((p-a)/(b-a)));
+let keys=[],vw,vh;
+function plan(){vw=innerWidth;vh=document.querySelector('.stage').clientHeight;
+  const m=vw<=860,y=m?vh*.185:vh*.03,S=Math.min(vh*(m?.5:.78)/H,m?vw*.8/W:9),O=Math.min(S,(m?vw*.94:vw*.52)/(2*W)),Z=Math.min(vh*(m?.62:.86)/H,m?vw*.88/W:vw*.42/W),c=m?0:vw*.22,q=m?0:vw*.19;
+  //        p    hinge x   y  scale ry  rx rz     (x is where the middle of the visible phone sits)
+  keys=[[0,180,c,y,S*.95,-32,8,4],[.14,180,c,y,S,0,0,0],[.32,180,c,y,S,0,0,0],[.5,0,m?0:vw*.2,y,O,-9,6,0],[.6,0,m?0:vw*.2,y,O,0,0,0],
+        [.7,0,q+W/2*Z,y,Z,0,0,0],[.8,0,q+W/2*Z,y,Z,0,0,0],[.89,0,-q-W/2*Z,y,Z,0,0,0],[1,0,-q-W/2*Z,y,Z,0,0,0]]}
+const caps=all('.cap').map(e=>({e,a:+e.dataset.a,b:+e.dataset.b}));
+function pose(p,time){
+  let i=0;while(i<keys.length-2&&p>keys[i+1][0])i++;
+  const A=keys[i],B=keys[i+1],t=ease(clamp((p-A[0])/(B[0]-A[0]))),k=A.map((v,j)=>v+(B[j]-v)*t),[,h,x,y,s,ry,rx,rz]=k,shut=h/180;
+  const bob=calm?0:Math.sin(time/1400)*7*(1-span(p,0,.12));
+  $('rig').style.transform=`translate3d(${x-shut*W/2*s}px,${y+bob}px,0) scale(${s}) translateX(${shut*W/2}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) translateX(${-shut*W/2}px)`;
+  $('left').style.transform=`rotateY(${h}deg)`;
+  const mid=Math.sin(h*Math.PI/180);$('shL').style.opacity=mid*.55;$('shR').style.opacity=clamp(shut*1.1)*.75;
+  $('cover').inert=h<120;$('cover').style.visibility=h<85?'hidden':'visible';
+  for(const c of caps){const o=span(p,c.a,c.a+.035)*(1-span(p,c.b-.02,c.b+.015));c.e.style.opacity=o;c.e.style.visibility=o<.02?'hidden':'visible';c.e.style.translate=`0 ${(p<c.a+.035?1-o:o-1)*34}px`}
+field(p,time);
+}
+const track=$('track'),goal=()=>clamp(-track.getBoundingClientRect().top/(track.offsetHeight-vh));
+let now=0;function frame(t){const g=goal();now+=(g-now)*(calm?1:.13);if(Math.abs(g-now)<.0002)now=g;if(track.getBoundingClientRect().bottom>-50)pose(now,t);requestAnimationFrame(frame)}
+let gliding=0;function glide(p,ms){const from=scrollY,to=track.offsetTop+p*(track.offsetHeight-vh),id=++gliding,t0=performance.now();
+  if(calm)return scrollTo(0,to);
+  (function go(t){if(id!==gliding)return;const k=clamp((t-t0)/ms);scrollTo({top:from+(to-from)*ease(k),behavior:'instant'});if(k<1)requestAnimationFrame(go)})(t0)}
+for(const n of ['wheel','touchstart'])addEventListener(n,()=>gliding++,{passive:true});
+
+/* hold to approve */
+const hold=$('hold'),say=t=>$('say').textContent=t;let timer=0,done=false,touched=0;
+function press(){if(done||timer)return;hold.classList.add('on');$('holdText').textContent='Keep holding';timer=setTimeout(()=>{timer=0;approve()},1200)}
+function lift(){if(!timer)return;clearTimeout(timer);timer=0;hold.classList.remove('on');$('holdText').textContent='Hold to approve';say('Nothing was sent. Hold it a little longer.')}
+function approve(){if(done)return;done=true;hold.classList.remove('on');$('acts').hidden=true;$('askst').textContent='Approved, sent to devbox';$('askic').className='ic ok';say('');green=performance.now();setTimeout(()=>glide(.56,2900),350)}
+hold.addEventListener('pointerdown',e=>{touched=Date.now();if(e.button===0){hold.setPointerCapture(e.pointerId);press()}});
+for(const n of ['pointerup','pointercancel','blur'])hold.addEventListener(n,lift);
+hold.addEventListener('contextmenu',e=>e.preventDefault());
+const isKey=e=>e.key===' '||e.key==='Enter';
+hold.addEventListener('keydown',e=>{if(isKey(e)){e.preventDefault();if(!e.repeat)press()}});
+hold.addEventListener('keyup',e=>{if(isKey(e)){e.preventDefault();lift()}});
+hold.addEventListener('click',e=>{if(e.detail===0&&Date.now()-touched>3000)approve()}); // screen readers can't hold
+$('deny').onclick=()=>say('Denied. In the app, you can tell the agent why.');
+$('try').onclick=()=>glide(.23,1500);
+
+/* the field: every square is an agent. One is waiting for you. */
+const cv=$('field'),cx=cv.getContext('2d');let cells=[],hot,green=0;
+function size(){plan();const d=Math.min(2,devicePixelRatio||1),g=vw<=860?26:34;cv.width=vw*d;cv.height=vh*d;cx.setTransform(d,0,0,d,0,0);
+  cells=[];for(let y=g*2.500;y<vh;y+=g)for(let x=g/2;x<vw;x+=g){const n=Math.abs(Math.sin(x*12.9898+y*78.233)*43758.5453)%1,e=Math.hypot((x-vw*(vw<=860?.5:.72))/vw*1.25,(y-vh*.5)/vh);cells.push({x,y,n,e})}
+  hot=cells.reduce((a,c)=>{const k=Math.hypot(c.x-vw*(vw<=860?.12:.5),c.y-vh*(vw<=860?.46:.24));return k<a.k?{k,c}:a},{k:1e9}).c}
+function field(p,t){cx.clearRect(0,0,vw,vh);const fade=1-span(p,.62,.7)*.6;
+  for(const c of cells){const live=c.n>.93,pulse=calm?.6:.5+.5*Math.sin(t/900+c.n*400);let a=(.05+c.n*.2)*clamp(1.15-c.e*1.05);
+    cx.fillStyle=live?'#56B4E9':'#B9BCC4';if(live)a=(.14+.4*pulse)*clamp(1.2-c.e);if(c===hot)continue;cx.globalAlpha=a*fade;cx.fillRect(c.x-3,c.y-3,6,6)}
+  if(!hot)return;const q=calm?.5:(t/1700)%1;cx.fillStyle=cx.strokeStyle=green?'#3DD68C':'#F0B429';cx.globalAlpha=fade;cx.fillRect(hot.x-6,hot.y-6,12,12);
+  if(!green){const s=12+q*34;cx.globalAlpha=(1-q)*.8*fade;cx.lineWidth=1.500;cx.strokeRect(hot.x-s/2,hot.y-s/2,s,s)}cx.globalAlpha=1}
+size();addEventListener('resize',size);requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
